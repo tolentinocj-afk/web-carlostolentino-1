@@ -1,0 +1,132 @@
+{
+  "version": "2026-08-27",
+  "nota": "Base de conocimiento aprobada de carlostolentino.pe. Editar solo con información verificada. El asistente responde únicamente con lo que está aquí o en las páginas del sitio.",
+  "entradas": [
+    {
+      "id": "quien-es",
+      "tema": "Perfil profesional",
+      "claves": ["quien es", "quién es", "carlos tolentino", "perfil", "experiencia", "curriculum", "colegiatura", "cal", "ccpl", "credenciales", "estudios"],
+      "respuesta": "Carlos Tolentino Béjar es abogado, con matrícula CAL 99302, y contador público colegiado, con matrícula CCPL 47524. Tiene una maestría en Tributación y Política Fiscal por la UNMSM y un MBA por CENTRUM PUCP, y está acreditado como Perito Contable Judicial, Auditor Financiero y Conciliador Extrajudicial. Ejerce de forma continua desde 2013 y es Gerente General de Estudio Tolentino & Asociados S.A.C.",
+      "enlace": "/#trayectoria"
+    },
+    {
+      "id": "ventaja",
+      "tema": "Abogado y contador a la vez",
+      "claves": ["abogado y contador", "ventaja", "diferencia", "por que contratar", "por qué contratar", "doble formacion", "doble formación"],
+      "respuesta": "En materia tributaria, laboral y societaria la discusión casi siempre es contable antes que jurídica: el reparo nace de un registro, de una conciliación o de un comprobante. Al ser abogado y contador colegiado, Carlos lee el papel de trabajo del auditor y construye el argumento legal sobre el mismo dato, sin intermediarios entre el estudio y la contabilidad de la empresa.",
+      "enlace": "/#areas"
+    },
+    {
+      "id": "primer-contacto",
+      "tema": "Primer contacto y honorarios",
+      "claves": ["cuanto cuesta", "cuánto cuesta", "precio", "honorarios", "tarifa", "gratis", "consulta gratuita", "cobra", "pago"],
+      "respuesta": "El primer contacto de diez a quince minutos no tiene costo y sirve para entender el problema y decidir si hay algo real que aportar. Si el caso avanza, se envía una propuesta de honorarios por escrito, con alcance y entregables definidos, antes de iniciar cualquier actuación. No hay una tarifa única: depende de la complejidad, del monto en discusión y de la etapa del caso.",
+      "enlace": "/#metodo"
+    },
+    {
+      "id": "plazo-reclamacion",
+      "tema": "Plazo para reclamar ante SUNAT",
+      "claves": ["plazo", "cuanto tiempo tengo", "cuánto tiempo tengo", "reclamacion", "reclamación", "20 dias", "20 días", "vencimiento", "apelacion", "apelación", "tribunal fiscal"],
+      "respuesta": "El plazo general para reclamar una resolución de determinación, una resolución de multa o una orden de pago es de veinte días hábiles contados desde el día siguiente de la notificación, conforme al Código Tributario. La apelación ante el Tribunal Fiscal se presenta dentro de los quince días hábiles siguientes a la notificación de la resolución que resuelve la reclamación. El plazo aplicable siempre debe verificarse en el propio documento notificado, porque existen supuestos con plazos distintos.",
+      "enlace": "/defensa-ante-sunat/"
+    },
+    {
+      "id": "plazo-vencido",
+      "tema": "Reclamación fuera de plazo",
+      "claves": ["se me vencio", "se me venció", "fuera de plazo", "ya vencio", "ya venció", "perdi el plazo", "perdí el plazo", "extemporanea", "extemporánea"],
+      "respuesta": "La reclamación presentada fuera del plazo de veinte días hábiles todavía es admisible, pero se exige acreditar el pago previo de la deuda reclamada actualizada. Además, la deuda se vuelve exigible y puede iniciarse la cobranza coactiva. Cuando el plazo ya venció conviene revisar el caso cuanto antes, porque suelen quedar alternativas como la prescripción o la revisión de la validez de las notificaciones.",
+      "enlace": "/defensa-ante-sunat/"
+    },
+    {
+      "id": "fiscalizacion",
+      "tema": "Fiscalización de SUNAT",
+      "claves": ["fiscalizacion", "fiscalización", "requerimiento", "carta de presentacion", "carta de presentación", "auditor", "me estan fiscalizando", "me están fiscalizando"],
+      "respuesta": "Lo primero es revisar la carta de presentación y el primer requerimiento para identificar qué tributos y periodos se revisan y qué plazo se otorga. Luego se ordena el sustento de las operaciones observadas y se responde por escrito dentro del plazo. Conviene no entregar documentación sin revisarla antes y no dejar vencer un requerimiento, porque su cierre fija la posición del contribuyente para todas las instancias posteriores.",
+      "enlace": "/defensa-ante-sunat/"
+    },
+    {
+      "id": "detracciones",
+      "tema": "Ingreso como recaudación de detracciones",
+      "claves": ["detracciones", "ingreso como recaudacion", "ingreso como recaudación", "cuenta de detracciones", "fondos bloqueados"],
+      "respuesta": "Cuando SUNAT dispone el ingreso como recaudación, los fondos de la cuenta de detracciones quedan indisponibles para pagar a proveedores. La defensa se construye acreditando el cumplimiento de las obligaciones formales imputadas y desvirtuando cada causal invocada en la resolución, además de revisar la validez de las notificaciones previas que la sustentan.",
+      "enlace": "/defensa-ante-sunat/"
+    },
+    {
+      "id": "cobranza-coactiva",
+      "tema": "Cobranza coactiva y embargos",
+      "claves": ["cobranza coactiva", "embargo", "me embargaron", "cuentas bloqueadas", "ejecutor coactivo", "retencion bancaria", "retención bancaria"],
+      "respuesta": "En cobranza coactiva se revisan tres cosas: si la deuda es efectivamente exigible, si existe alguna causal de suspensión o conclusión del procedimiento y si la deuda está prescrita. La prescripción es una defensa que se pierde por no invocarla a tiempo. También corresponde revisar la validez de cada notificación de la cadena.",
+      "enlace": "/defensa-ante-sunat/"
+    },
+    {
+      "id": "devoluciones",
+      "tema": "Devolución de impuestos",
+      "claves": ["devolucion", "devolución", "itan", "saldo a favor", "percepciones", "retenciones", "pago indebido", "pago en exceso", "me devuelven"],
+      "respuesta": "Se pueden solicitar en devolución los pagos indebidos o en exceso, el saldo no aplicado del ITAN, las percepciones y retenciones del IGV no aplicadas y el saldo a favor del exportador. Lo que define el resultado no es la solicitud sino el sustento: la administración abre una verificación con requerimientos de plazo corto y una respuesta improvisada convierte una devolución procedente en denegatoria. También hay que verificar que el derecho no esté prescrito.",
+      "enlace": "/devolucion-de-impuestos/"
+    },
+    {
+      "id": "sunafil",
+      "tema": "Inspección de SUNAFIL",
+      "claves": ["sunafil", "inspeccion laboral", "inspección laboral", "acta de infraccion", "acta de infracción", "inspector", "multa laboral", "fiscalizacion laboral", "fiscalización laboral"],
+      "respuesta": "La fiscalización laboral tiene dos momentos: la actuación inspectiva, donde el inspector requiere documentación y puede ordenar subsanar, y el procedimiento sancionador, que se abre si se emite un acta de infracción. Subsanar a tiempo durante la actuación inspectiva suele ser la vía más eficiente cuando el incumplimiento es real. Antes de redactar cualquier descargo conviene auditar la planilla, porque el cálculo cambia la estrategia.",
+      "enlace": "/defensa-sunafil/"
+    },
+    {
+      "id": "laboral-general",
+      "tema": "Materia laboral",
+      "claves": ["despido", "beneficios sociales", "cts", "liquidacion", "liquidación", "planilla", "vacaciones", "gratificaciones", "horas extras", "mype", "contrato de trabajo", "trabajador"],
+      "respuesta": "Se atienden inspecciones y actas de SUNAFIL, demandas y contestaciones bajo la Nueva Ley Procesal del Trabajo, liquidación de beneficios sociales y CTS, contratos, planillas y régimen MYPE. La ventaja práctica es que la liquidación la verifica un contador colegiado, de modo que el argumento jurídico y el número van en el mismo escrito.",
+      "enlace": "/defensa-sunafil/"
+    },
+    {
+      "id": "societario",
+      "tema": "Derecho societario",
+      "claves": ["empresa", "constituir", "constitucion", "constitución", "sac", "acta", "junta", "directorio", "poderes", "aumento de capital", "sunarp", "estatuto", "socios", "disolucion", "disolución", "liquidar empresa", "cerrar empresa"],
+      "respuesta": "Se trabajan constitución de sociedades, actas de junta general y de directorio, poderes, aumento y reducción de capital, modificación de estatutos, reorganización societaria y disolución, liquidación y extinción con baja de RUC. Casi todo acuerdo societario relevante tiene efecto tributario, por eso se revisa ese plano en el mismo documento.",
+      "enlace": "/derecho-societario/"
+    },
+    {
+      "id": "civil-inmobiliario",
+      "tema": "Civil e inmobiliario",
+      "claves": ["contrato", "compraventa", "inmueble", "alquiler", "arrendamiento", "hipoteca", "predio", "saneamiento", "partida registral", "conciliacion", "conciliación"],
+      "respuesta": "Se atienden compraventa y arrendamiento de inmuebles, saneamiento e inscripción ante SUNARP, cancelación de hipotecas y cargas, y conciliación extrajudicial. Carlos está acreditado como conciliador extrajudicial.",
+      "enlace": "/#areas"
+    },
+    {
+      "id": "aduanero",
+      "tema": "Materia aduanera",
+      "claves": ["aduana", "aduanero", "drawback", "importacion", "importación", "exportacion", "exportación", "clasificacion arancelaria", "clasificación arancelaria", "valoracion", "valoración", "comercio exterior"],
+      "respuesta": "Se atienden restitución de derechos arancelarios (drawback), clasificación arancelaria, valoración aduanera, infracciones y sanciones, y defensa en fiscalización posterior. En drawback las observaciones se concentran casi siempre en la trazabilidad entre el insumo importado y el producto exportado.",
+      "enlace": "/abogado-aduanero/"
+    },
+    {
+      "id": "penal-economico",
+      "tema": "Penal económico",
+      "claves": ["penal", "delito", "denuncia", "fiscalia", "fiscalía", "defraudacion tributaria", "defraudación tributaria", "lavado"],
+      "respuesta": "Se atienden delitos tributarios y la defensa de personas jurídicas en materia penal económica. Por la naturaleza de estos casos, la evaluación siempre requiere revisar la documentación y las actuaciones ya realizadas antes de opinar sobre la estrategia.",
+      "enlace": "/#areas"
+    },
+    {
+      "id": "contable",
+      "tema": "Servicios contables",
+      "claves": ["contabilidad", "contable", "outsourcing", "estados financieros", "auditoria", "auditoría", "peritaje", "libros", "declaracion", "declaración", "planillas"],
+      "respuesta": "Se ofrece outsourcing contable y de planillas, preparación de estados financieros, auditoría financiera y tributaria, peritaje contable judicial y estructuración financiera. El honorario mensual depende del volumen de operaciones, del número de trabajadores en planilla y del régimen tributario, y se cotiza por escrito antes de iniciar.",
+      "enlace": "/servicios-contables-empresas/"
+    },
+    {
+      "id": "cobertura",
+      "tema": "Cobertura geográfica",
+      "claves": ["provincia", "fuera de lima", "atiende en", "donde atiende", "dónde atiende", "oficina", "direccion", "dirección", "presencial", "virtual", "remoto"],
+      "respuesta": "La atención es presencial en Lima, en la oficina de Av. La Paz 1150, San Miguel, y remota a nivel nacional mediante videollamada, documentación digital y las mesas de partes virtuales de las entidades. La ubicación del cliente no condiciona el servicio.",
+      "enlace": "/#contacto"
+    },
+    {
+      "id": "tiempo-respuesta",
+      "tema": "Tiempo de respuesta",
+      "claves": ["cuanto demora", "cuánto demora", "cuando responde", "cuándo responde", "tiempo de respuesta", "responden rapido", "responden rápido"],
+      "respuesta": "Las consultas recibidas por la web se responden dentro de las 24 horas hábiles siguientes.",
+      "enlace": "/#contacto"
+    }
+  ]
+}

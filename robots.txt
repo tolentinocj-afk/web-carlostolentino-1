@@ -1,0 +1,24 @@
+# carlostolentino.pe
+User-agent: *
+Allow: /
+
+# Rastreadores de buscadores con IA: acceso permitido de forma explícita
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://carlostolentino.pe/sitemap.xml

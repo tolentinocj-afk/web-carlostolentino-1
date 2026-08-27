@@ -1,0 +1,29 @@
+{
+  "name": "Carlos Tolentino Béjar, abogado y contador",
+  "short_name": "C. Tolentino",
+  "description": "Abogado tributario y contador público colegiado en Lima, Perú.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "lang": "es-PE",
+  "background_color": "#ffffff",
+  "theme_color": "#2e3a59",
+  "icons": [
+    {
+      "src": "/assets/images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

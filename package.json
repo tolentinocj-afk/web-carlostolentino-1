@@ -1,0 +1,16 @@
+{
+  "name": "carlostolentino-pe",
+  "private": true,
+  "type": "module",
+  "description": "Sitio de Carlos Tolentino Béjar. Estático, con funciones serverless en /api.",
+  "scripts": {
+    "dev": "node _pruebas/servidor.mjs 8140 sin-agenda",
+    "test:api": "node _pruebas/api.test.mjs",
+    "test:chat": "node _pruebas/conversacion.test.mjs 8140"
+  },
+  "dependencies": {
+    "html-validate": "^11.10.0",
+    "lighthouse": "^13.4.1",
+    "playwright": "^1.62.1"
+  }
+}

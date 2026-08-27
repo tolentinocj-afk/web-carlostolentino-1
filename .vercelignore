@@ -1,0 +1,6 @@
+# Documentación y herramientas que no deben publicarse
+_original/
+assistant/system-prompt.md
+INFORME.md
+ASISTENTE.md
+README.md

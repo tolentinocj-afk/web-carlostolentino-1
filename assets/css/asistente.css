@@ -1,0 +1,162 @@
+/* =========================================================
+   Sol, asistente virtual | carlostolentino.pe
+   Widget de chat. Usa los tokens de styles.css.
+   ========================================================= */
+
+.sol{--sol-radio:10px}
+
+/* ---------- botón de apertura ---------- */
+.sol-lanzador{
+  position:fixed;right:16px;z-index:75;
+  bottom:calc(84px + env(safe-area-inset-bottom));
+  display:inline-flex;align-items:center;gap:10px;
+  min-height:52px;padding:0 18px 0 14px;
+  background:var(--panel);color:var(--panel-ink);
+  border:1px solid var(--panel-line);border-radius:999px;
+  font-family:inherit;font-size:.92rem;font-weight:500;cursor:pointer;
+  box-shadow:0 14px 34px -16px rgba(0,0,0,.55);
+  transition:transform .18s var(--ease),box-shadow .2s var(--ease);
+}
+.sol-lanzador:hover{transform:translateY(-2px)}
+.sol-lanzador:active{transform:translateY(0)}
+.sol-lanzador svg{width:22px;height:22px;flex:none;color:var(--accent)}
+.sol-lanzador .sol-punto{
+  width:8px;height:8px;border-radius:50%;background:#3fbf7f;flex:none;
+  box-shadow:0 0 0 3px rgba(63,191,127,.22)}
+.sol-lanzador[aria-expanded="true"]{opacity:0;pointer-events:none}
+@media (min-width:960px){
+  .sol-lanzador{bottom:24px;right:24px}
+}
+@media (max-width:400px){
+  .sol-lanzador .sol-lanzador-texto{display:none}
+  .sol-lanzador{padding:0 15px;min-width:52px;justify-content:center}
+}
+
+/* ---------- panel ---------- */
+/* El panel es un <section>: hay que anular el padding-block que styles.css
+   aplica a todas las secciones de la página. */
+.sol-panel{
+  position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;
+  background:var(--surface);
+  padding:0 0 env(safe-area-inset-bottom);
+}
+.sol-panel[hidden]{display:none}
+@media (min-width:720px){
+  .sol-panel{
+    inset:auto 24px 24px auto;width:404px;height:min(640px,calc(100vh - 48px));
+    border:1px solid var(--line);border-radius:var(--sol-radio);
+    box-shadow:0 30px 70px -30px rgba(0,0,0,.5);overflow:hidden;
+  }
+}
+
+/* cabecera */
+.sol-cab{
+  display:flex;align-items:center;gap:12px;padding:12px 14px;
+  background:var(--panel);color:var(--panel-ink);flex:none}
+.sol-avatar{
+  width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;
+  background:var(--accent);color:#12161f;font-family:"Source Serif 4",serif;font-size:19px;font-weight:600}
+.sol-ident{min-width:0;margin-right:auto;line-height:1.25}
+.sol-ident b{display:block;font-size:.95rem;font-weight:600}
+.sol-ident span{display:flex;align-items:center;gap:6px;font-size:.76rem;color:var(--panel-ink-2)}
+.sol-ident .sol-punto{width:7px;height:7px;border-radius:50%;background:#3fbf7f;flex:none}
+.sol-cab-btn{
+  width:44px;height:44px;flex:none;display:grid;place-items:center;background:transparent;
+  border:1px solid var(--panel-line);border-radius:6px;color:var(--panel-ink-2);cursor:pointer;
+  transition:color .2s var(--ease),border-color .2s var(--ease)}
+.sol-cab-btn:hover{color:var(--panel-ink);border-color:var(--accent)}
+.sol-cab-btn svg{width:18px;height:18px}
+
+/* aviso legal fijo */
+.sol-aviso{
+  flex:none;padding:9px 14px;font-size:.73rem;line-height:1.4;
+  background:var(--bg-alt);color:var(--ink-2);border-bottom:1px solid var(--line)}
+.sol-aviso a{color:var(--accent-strong)}
+
+/* hilo */
+.sol-hilo{
+  flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;
+  padding:16px 14px 8px;display:flex;flex-direction:column;gap:12px;
+  background:var(--bg)}
+.sol-msg{max-width:88%;display:flex;flex-direction:column;gap:4px}
+.sol-msg .sol-burbuja{
+  padding:11px 14px;border-radius:var(--sol-radio);font-size:.93rem;line-height:1.55;
+  overflow-wrap:anywhere}
+.sol-msg.sol-de-sol{align-self:flex-start}
+.sol-msg.sol-de-sol .sol-burbuja{
+  background:var(--bg-alt);color:var(--ink);border:1px solid var(--line);border-top-left-radius:3px}
+.sol-msg.sol-de-usuario{align-self:flex-end;align-items:flex-end}
+.sol-msg.sol-de-usuario .sol-burbuja{
+  background:var(--panel);color:var(--panel-ink);border-top-right-radius:3px}
+.sol-msg .sol-hora{font-size:.68rem;color:var(--ink-2);padding-inline:4px}
+.sol-burbuja p+p{margin-top:9px}
+.sol-burbuja ul{margin:9px 0 0;padding-left:18px;display:grid;gap:5px}
+.sol-burbuja strong{font-weight:600}
+.sol-burbuja a{color:var(--accent-strong)}
+.sol-sistema{
+  align-self:center;max-width:100%;text-align:center;font-size:.76rem;color:var(--ink-2);
+  padding:6px 12px;border:1px dashed var(--line);border-radius:var(--sol-radio)}
+
+/* indicador de escritura */
+.sol-escribiendo{display:flex;gap:4px;padding:13px 15px}
+.sol-escribiendo i{
+  width:6px;height:6px;border-radius:50%;background:var(--ink-2);opacity:.5;
+  animation:sol-latido 1.1s infinite ease-in-out}
+.sol-escribiendo i:nth-child(2){animation-delay:.16s}
+.sol-escribiendo i:nth-child(3){animation-delay:.32s}
+@keyframes sol-latido{0%,60%,100%{transform:translateY(0);opacity:.42}30%{transform:translateY(-4px);opacity:.95}}
+
+/* respuestas rápidas */
+.sol-opciones{
+  flex:none;display:flex;flex-wrap:wrap;gap:7px;padding:8px 14px 0;background:var(--bg)}
+.sol-opciones:empty{display:none}
+.sol-chip{
+  min-height:44px;padding:11px 16px;font-family:inherit;font-size:.85rem;
+  background:transparent;color:var(--ink);border:1px solid var(--line);
+  border-radius:999px;cursor:pointer;transition:.18s var(--ease)}
+.sol-chip:hover{border-color:var(--accent);color:var(--accent-strong)}
+.sol-chip.sol-chip-fuerte{background:var(--btn-bg);color:var(--btn-fg);border-color:transparent}
+
+/* barra inferior del panel */
+.sol-pie{flex:none;background:var(--bg);border-top:1px solid var(--line);padding:10px 12px 12px}
+.sol-form{display:flex;gap:8px;align-items:flex-end}
+.sol-form textarea{
+  flex:1;min-height:44px;max-height:120px;padding:11px 13px;font:inherit;font-size:16px;
+  line-height:1.4;color:var(--ink);background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--sol-radio);resize:none}
+.sol-form textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.sol-enviar{
+  width:44px;height:44px;flex:none;display:grid;place-items:center;
+  background:var(--btn-bg);color:var(--btn-fg);border:0;border-radius:var(--sol-radio);cursor:pointer}
+.sol-enviar:disabled{opacity:.45;cursor:not-allowed}
+.sol-enviar svg{width:19px;height:19px}
+.sol-acciones{display:flex;gap:14px;margin-top:9px;flex-wrap:wrap}
+.sol-accion{
+  background:none;border:0;padding:9px 0;min-height:32px;font:inherit;font-size:.78rem;
+  color:var(--ink-2);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.sol-accion:hover{color:var(--accent-strong)}
+.sol-estado{margin-top:8px;font-size:.76rem;color:var(--ink-2)}
+.sol-estado.sol-error{color:var(--err)}
+.sol-estado:empty{display:none}
+
+/* horarios de agenda */
+.sol-horarios{display:grid;gap:6px;margin-top:10px}
+.sol-horario{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;
+  padding:10px 13px;font:inherit;font-size:.87rem;text-align:left;
+  background:var(--surface);color:var(--ink);border:1px solid var(--line);
+  border-radius:var(--sol-radio);cursor:pointer}
+.sol-horario:hover{border-color:var(--accent)}
+.sol-horario span{color:var(--ink-2);font-size:.8rem}
+
+@media (prefers-reduced-motion:reduce){
+  .sol-lanzador,.sol-chip,.sol-horario{transition:none}
+  .sol-escribiendo i{animation:none;opacity:.6}
+}
+
+/* aviso discreto dentro de una respuesta */
+.sol-burbuja .sol-fino{margin-top:9px;font-size:.78rem;color:var(--ink-2)}
+
+/* en móvil el panel ocupa la pantalla: se bloquea el scroll del fondo */
+body.sol-abierto{overflow:hidden}
+@media (min-width:720px){body.sol-abierto{overflow:auto}}
