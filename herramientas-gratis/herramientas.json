@@ -1,0 +1,71 @@
+{
+  "actualizado": "2026-12-01",
+  "grupos": [
+    {
+      "titulo": "Calculadoras",
+      "descripcion": "Resultados al instante. No piden registro ni guardan tus datos.",
+      "items": [
+        {
+          "sigla": "S/",
+          "nombre": "Calculadora de Costo Laboral",
+          "descripcion": "Cuánto cuesta un trabajador al año en régimen general, pequeña y microempresa.",
+          "url": "https://claude.ai/artifact/K7mqbG1pyjnk6xgGy7674K"
+        },
+        {
+          "sigla": "CTS",
+          "nombre": "Calculadora de CTS",
+          "descripcion": "Depósito de mayo y noviembre, con meses y días laborados.",
+          "url": "https://claude.ai/artifact/F7BV3icKmy6Lh3rQ3LNtbo"
+        },
+        {
+          "sigla": "GR",
+          "nombre": "Calculadora de Gratificación",
+          "descripcion": "Julio y diciembre, con la bonificación extraordinaria del 9%.",
+          "url": "https://claude.ai/artifact/JwKNLavXKqwrfCBSmZnXaY"
+        },
+        {
+          "sigla": "%",
+          "nombre": "Calculadora de Factoring",
+          "descripcion": "Cuánto recibes hoy por tu factura y qué oferta te conviene.",
+          "url": "https://claude.ai/artifact/MEAu9votchqKqSQzfynLaz"
+        }
+      ]
+    },
+    {
+      "titulo": "Modelos de documentos",
+      "descripcion": "Descarga directa en PDF o Word. Adáptalos a tu caso antes de firmarlos.",
+      "items": [
+        {
+          "sigla": "MU",
+          "nombre": "Contrato de mutuo: accionista a sociedad",
+          "descripcion": "Para sustentar ante SUNAT el préstamo que le haces a tu empresa.",
+          "archivos": [
+            { "etiqueta": "PDF", "url": "https://drive.google.com/uc?export=download&id=1vILhJSHR1EjKz7piCNKIEqyshIahIGjb" },
+            { "etiqueta": "Word", "url": "https://drive.google.com/uc?export=download&id=1Wq26kT-SR2KW2nDxxLaJkmsdK0uTFUpw" }
+          ]
+        },
+        {
+          "sigla": "DE",
+          "nombre": "Comunicación de desmedros a SUNAT",
+          "descripcion": "Para deducir la mercadería vencida o malograda.",
+          "archivos": [
+            { "etiqueta": "PDF", "url": "https://drive.google.com/uc?export=download&id=159ysoDYeRSLNzms3PxzFfYhlyN4fExdp" },
+            { "etiqueta": "Word", "url": "https://drive.google.com/uc?export=download&id=1g1jZyKDnehFwwV3Ehv1JMd3wWh9YS_5q" }
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Contenido gratuito",
+      "descripcion": "Tips breves sobre impuestos, empresa y derechos laborales.",
+      "items": [
+        {
+          "sigla": "TT",
+          "nombre": "TikTok @dr.carlostolentino",
+          "descripcion": "Videos de 15 a 60 segundos para empresarios y trabajadores.",
+          "url": "https://www.tiktok.com/@dr.carlostolentino"
+        }
+      ]
+    }
+  ]
+}

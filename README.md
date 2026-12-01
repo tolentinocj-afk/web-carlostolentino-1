@@ -51,6 +51,24 @@ Reescribe las nueve páginas más `robots.txt`, `sitemap.xml`, `manifest.webmani
 a partir de un solo archivo de contenido. Ahí están centralizados el teléfono, el correo, la
 dirección, la fecha de revisión y la Access Key del formulario. No modifica el CSS ni el JS.
 
+## Herramientas gratis (agregar o quitar recursos)
+
+La página `/herramientas-gratis/` se arma sola a partir de un único archivo:
+`herramientas-gratis/herramientas.json`. Para agregar una calculadora, un modelo o un enlace
+no hay que tocar ningún HTML:
+
+1. En GitHub, abre `herramientas-gratis/herramientas.json` y pulsa el lápiz (Edit).
+2. Copia un bloque `{ ... }` del grupo que corresponda, pégalo con una coma antes y cambia los datos:
+   - Enlace (calculadora, video, página): `"sigla"`, `"nombre"`, `"descripcion"`, `"url"`.
+   - Documento descargable: en lugar de `"url"`, usa `"archivos": [{ "etiqueta": "PDF", "url": "..." }]`.
+   - Opcional: `"nuevo": true` muestra la etiqueta "Nuevo".
+3. Cambia `"actualizado"` a la fecha del día (formato AAAA-MM-DD).
+4. Pulsa **Commit changes** en la rama `main`. Vercel publica el cambio en uno o dos minutos.
+
+Para crear un grupo nuevo, copia un bloque completo de `"grupos"`. Si el JSON queda mal escrito
+(una coma de más o de menos), la página muestra un aviso con el WhatsApp en lugar de la lista:
+revisa el archivo en https://jsonlint.com antes de guardar.
+
 ## Publicar en GitHub y Vercel
 
 1. **Repositorio.** En github.com, *New repository*, nombre sugerido `carlostolentino-pe`.

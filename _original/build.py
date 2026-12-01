@@ -34,8 +34,11 @@ NAV = [
     ("/#metodo", "Cómo trabajo"),
     ("/#trayectoria", "Trayectoria"),
     ("/#faq", "Preguntas frecuentes"),
+    ("/herramientas-gratis/", "Herramientas gratis"),
     ("/#contacto", "Contacto"),
 ]
+
+HERRAMIENTAS = ("/herramientas-gratis/", "Herramientas gratis")
 
 SERVICIOS = [
     ("/abogado-tributario-lima/",     "Abogado tributario en Lima"),
@@ -82,7 +85,7 @@ def head(title, desc, path, image="/assets/images/og-carlos-tolentino.jpg", extr
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/styles.css">
+<link rel="stylesheet" href="/assets/css/styles.css?v=20261201">
 <script>
 document.documentElement.classList.remove("no-js");
 try{{var t=localStorage.getItem("ctb-theme");if(t==="dark"||t==="light"){{document.documentElement.setAttribute("data-theme",t);}}}}catch(e){{}}
@@ -130,7 +133,7 @@ def header():
 
 def footer(revisado=True):
     rev = f'<p class="revisado">Contenido revisado por Carlos Tolentino Béjar, CAL 99302 y CCPL 47524. Última revisión: {REV_TXT}.</p>' if revisado else ""
-    slinks = "\n".join(f'          <a href="{h}">{t}</a>' for h, t in SERVICIOS)
+    slinks = "\n".join(f'          <a href="{h}">{t}</a>' for h, t in SERVICIOS + [HERRAMIENTAS])
     return f'''<footer>
   <div class="wrap">
     <div class="foot-grid">
@@ -1446,13 +1449,122 @@ def build_privacy():
     write(path + "index.html", head(title, desc, path, extra=ld) + body + footer(revisado=False))
 
 
+
+# =====================================================================
+#  HERRAMIENTAS GRATIS
+#  La lista NO se edita aquí: vive en /herramientas-gratis/herramientas.json
+#  y la página la lee al cargar. Para agregar un recurso basta editar ese JSON.
+# =====================================================================
+HERRAMIENTAS_MAIN = r'''<main id="contenido">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a><span aria-hidden="true">/</span>Herramientas gratis
+      </nav>
+      <h1>Herramientas gratis para empresarios y trabajadores</h1>
+      <p class="lead">Calculadoras laborales y financieras, y modelos de documentos listos para descargar. Sin registro y sin costo. Si el resultado te genera dudas, revisamos tu caso en un primer contacto de 15 minutos.</p>
+      <a class="btn btn-primary" href="https://wa.me/51944256912?text=Hola%20Dr.%20Tolentino%2C%20vengo%20de%20sus%20herramientas%20gratis%20y%20quisiera%20una%20consulta." target="_blank" rel="noopener">Consultar por WhatsApp <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="tools" id="herramientas" aria-live="polite">
+        <p class="tools-msg">Cargando herramientas…</p>
+      </div>
+      <noscript><p class="tools-msg">Para ver las herramientas necesitas activar JavaScript. También puedes pedirlas por <a href="https://wa.me/51944256912">WhatsApp</a>.</p></noscript>
+      <p class="tools-upd">Última actualización: <span id="herr-upd">1 de diciembre de 2026</span>. Los resultados son referenciales y no reemplazan una asesoría para tu caso concreto.</p>
+    </div>
+  </section>
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>¿Necesitas algo más que una calculadora?</h2>
+      <p>Si el cálculo muestra una contingencia con SUNAT o SUNAFIL, o un beneficio mal pagado, cuéntame tu caso y te digo qué opciones tienes.</p>
+      <div class="acciones">
+        <a class="btn btn-primary" href="/#contacto">Enviar mi consulta</a>
+        <a class="btn btn-ghost" href="https://wa.me/51944256912?text=Hola%20Dr.%20Tolentino%2C%20quisiera%20una%20consulta." target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+/* La lista se lee de /herramientas-gratis/herramientas.json: para agregar un recurso basta editar ese archivo. */
+(function () {
+  var caja = document.getElementById("herramientas");
+  var MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  var FLECHA = '<svg viewBox="0 0 256 256" fill="currentColor" class="tool-arrow" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg>';
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function seguro(u) { return /^https?:\/\//i.test(u) || u.charAt(0) === "/"; }
+  function externo(a, u) { a.href = u; if (/^https?:/i.test(u) && u.indexOf(location.origin) !== 0) { a.target = "_blank"; a.rel = "noopener"; } }
+  function tarjeta(it) {
+    var li = el("li");
+    var cuerpo = el("span");
+    var nombre = el("span", "tool-name", it.nombre);
+    if (it.nuevo) nombre.appendChild(el("span", "tool-new", "Nuevo"));
+    cuerpo.appendChild(nombre);
+    if (it.descripcion) cuerpo.appendChild(el("span", "tool-desc", it.descripcion));
+    var ico = el("span", "tool-ico", it.sigla || "•"); ico.setAttribute("aria-hidden", "true");
+    if (it.archivos && it.archivos.length) {
+      var caja2 = el("div", "tool doc");
+      var files = el("span", "tool-files");
+      it.archivos.forEach(function (f) {
+        if (!seguro(f.url)) return;
+        var a = el("a", null, "Descargar " + f.etiqueta); externo(a, f.url);
+        a.setAttribute("aria-label", "Descargar " + it.nombre + " en " + f.etiqueta);
+        files.appendChild(a);
+      });
+      cuerpo.appendChild(files);
+      caja2.appendChild(ico); caja2.appendChild(cuerpo); li.appendChild(caja2);
+    } else if (it.url && seguro(it.url)) {
+      var a = el("a", "tool"); externo(a, it.url);
+      a.appendChild(ico); a.appendChild(cuerpo);
+      a.insertAdjacentHTML("beforeend", FLECHA);
+      li.appendChild(a);
+    } else return null;
+    return li;
+  }
+  fetch("/herramientas-gratis/herramientas.json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (d) {
+      caja.textContent = "";
+      (d.grupos || []).forEach(function (g) {
+        var items = (g.items || []).map(tarjeta).filter(Boolean);
+        if (!items.length) return;
+        var s = el("div", "tool-group");
+        s.appendChild(el("h2", null, g.titulo));
+        if (g.descripcion) s.appendChild(el("p", null, g.descripcion));
+        var ul = el("ul", "tool-list");
+        items.forEach(function (li) { ul.appendChild(li); });
+        s.appendChild(ul); caja.appendChild(s);
+      });
+      var f = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d.actualizado || "");
+      if (f) document.getElementById("herr-upd").textContent = (+f[3]) + " de " + MESES[+f[2] - 1] + " de " + f[1];
+    })
+    .catch(function () {
+      caja.innerHTML = '<p class="tools-msg">No se pudo cargar la lista. Escríbeme por <a href="https://wa.me/51944256912">WhatsApp</a> y te envío la herramienta que necesitas.</p>';
+    });
+})();
+</script>'''
+
+def build_herramientas():
+    path = "/herramientas-gratis/"
+    title = "Herramientas gratis: calculadoras laborales y modelos de documentos | Carlos Tolentino"
+    desc = ("Calculadoras gratis de CTS, gratificación, costo laboral y factoring, y modelos de documentos "
+            "tributarios para descargar. Sin registro, para empresarios y trabajadores en Perú.")
+    ld = jsonld(person(), organization(), website(),
+                webpage(path, title, desc, SITE + path + "#breadcrumb"),
+                breadcrumb(path, "Herramientas gratis"))
+    extra = ('<link rel="stylesheet" href="/assets/css/herramientas.css">\n'
+             '<link rel="preload" href="/herramientas-gratis/herramientas.json" as="fetch" crossorigin>\n' + ld)
+    body = header() + "\n" + HERRAMIENTAS_MAIN + "\n"
+    write(path + "index.html", head(title, desc, path, extra=extra) + body + footer(revisado=False))
+
 # =====================================================================
 #  ARCHIVOS DE SOPORTE
 # =====================================================================
 def build_support():
     urls = [("/", "1.0", "monthly")] + \
            [(s, "0.8", "monthly") for s, _ in SERVICIOS] + \
-           [("/politica-de-privacidad/", "0.3", "yearly")]
+           [(HERRAMIENTAS[0], "0.7", "weekly"), ("/politica-de-privacidad/", "0.3", "yearly")]
     body = "\n".join(
         f"  <url>\n    <loc>{SITE}{u}</loc>\n    <lastmod>{REV}</lastmod>\n"
         f"    <changefreq>{c}</changefreq>\n    <priority>{p}</priority>\n  </url>"
@@ -1521,6 +1633,7 @@ Primer contacto de 10 a 15 minutos sin costo. Respuesta dentro de las 24 horas h
 
 - [Inicio]({SITE}/): perfil profesional, áreas de práctica, casos representativos, método de trabajo y preguntas frecuentes.
 {servicios_txt}
+- [Herramientas gratis]({SITE}/herramientas-gratis/): calculadoras de CTS, gratificación, costo laboral y factoring, y modelos de documentos tributarios descargables.
 - [Política de privacidad]({SITE}/politica-de-privacidad/): tratamiento de datos personales conforme a la Ley 29733.
 
 ## Notas de uso
@@ -1538,8 +1651,9 @@ def main():
     for p in PAGES:
         build_service(p)
     build_privacy()
+    build_herramientas()
     build_support()
-    print("\nTotal de páginas HTML:", 1 + len(PAGES) + 1)
+    print("\nTotal de páginas HTML:", 1 + len(PAGES) + 2)
 
 if __name__ == "__main__":
     main()
