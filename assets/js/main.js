@@ -147,6 +147,53 @@
       "Materia: " + d.materia + "\n\n" + d.mensaje;
   }
 
+  function enlaceWA(d) {
+    return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(resumen(d));
+  }
+
+  /* El botón dice "Enviar por WhatsApp" cuando el canal elegido es WhatsApp. */
+  var TEXTO_CORREO = btn.textContent;
+  function canalElegido() {
+    var r = form.querySelector('input[name="canal"]:checked');
+    return r ? r.value : "";
+  }
+  function etiquetaBoton() {
+    if (enviando) return;
+    btn.textContent = canalElegido() === "WhatsApp" ? "Enviar por WhatsApp" : TEXTO_CORREO;
+  }
+  Array.prototype.forEach.call(form.querySelectorAll('input[name="canal"]'), function (r) {
+    r.addEventListener("change", etiquetaBoton);
+  });
+  etiquetaBoton();
+
+  function botonWA(d, texto) {
+    setMsg(texto, "ok");
+    var caja = document.createElement("div");
+    caja.className = "fallback-actions";
+    var enlace = document.createElement("a");
+    enlace.className = "btn btn-primary";
+    enlace.target = "_blank";
+    enlace.rel = "noopener";
+    enlace.href = enlaceWA(d);
+    enlace.textContent = "Abrir WhatsApp";
+    caja.appendChild(enlace);
+    msg.appendChild(caja);
+  }
+
+  function copiaCorreo(datos) {
+    var key = datos.access_key;
+    if (!key || key.indexOf("TU_ACCESS_KEY") === 0) return Promise.resolve(false);
+    return fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      keepalive: true,
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(datos)
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (res) { return !!(res && res.success); })
+      .catch(function () { return false; });
+  }
+
   function respaldo(d, texto) {
     var cuerpo = resumen(d);
     setMsg(texto, "ok");
@@ -188,6 +235,25 @@
     // Si el medio de contacto es un correo, se usa como remitente para poder responder.
     if (datos.contacto && datos.contacto.indexOf("@") > 0) datos.email = datos.contacto.trim();
 
+    // Canal WhatsApp: se abre el chat dentro del mismo clic (sin bloqueo de ventanas)
+    // y, en paralelo, se envía la copia al correo por Web3Forms como respaldo.
+    if (datos.canal === "WhatsApp") {
+      var url = enlaceWA(datos);
+      var ventana = null;
+      try { ventana = window.open(url, "_blank"); } catch (e) { ventana = null; }
+      if (ventana) { try { ventana.opener = null; } catch (e) {} }
+      var copia = JSON.parse(JSON.stringify(datos));
+      copia.subject = (datos.subject || "Nueva consulta") + " (enviada también por WhatsApp)";
+      copiaCorreo(copia).then(function (ok) {
+        if (ok) form.reset();
+        etiquetaBoton();
+      });
+      botonWA(datos, ventana
+        ? "Se abrió WhatsApp con tu consulta ya escrita: solo toca Enviar. Si no se abrió, usa este botón."
+        : "Toca el botón para abrir WhatsApp con tu consulta ya escrita y enviarla.");
+      return;
+    }
+
     var key = datos.access_key;
     if (!key || key.indexOf("TU_ACCESS_KEY") === 0) {
       respaldo(datos, "Elige por dónde quieres enviarme tu consulta. Tus datos ya están en el mensaje.");
@@ -210,21 +276,6 @@
         if (res && res.success) {
           form.reset();
           setMsg("Consulta recibida. Te respondo dentro de las siguientes 24 horas hábiles.", "ok");
-          if (datos.canal === "WhatsApp") {
-            var aviso = document.createElement("p");
-            aviso.textContent = "Si prefieres, envíame también el resumen por WhatsApp para atenderte más rápido.";
-            var caja = document.createElement("div");
-            caja.className = "fallback-actions";
-            var enlace = document.createElement("a");
-            enlace.className = "btn btn-primary";
-            enlace.target = "_blank";
-            enlace.rel = "noopener";
-            enlace.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(resumen(datos));
-            enlace.textContent = "Enviar por WhatsApp";
-            caja.appendChild(enlace);
-            msg.appendChild(aviso);
-            msg.appendChild(caja);
-          }
         } else {
           respaldo(datos, "No se pudo enviar el formulario. Puedes hacerme llegar la consulta por estas vías.");
         }
@@ -236,6 +287,7 @@
         enviando = false;
         btn.removeAttribute("aria-busy");
         btn.textContent = textoBtn;
+        etiquetaBoton();
       });
   });
 })();
