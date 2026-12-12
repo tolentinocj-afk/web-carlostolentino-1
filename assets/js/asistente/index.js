@@ -7,7 +7,7 @@
  *   window.SOL_AUTO = false;          // no abrir solo nunca
  */
 
-import { crearFlujo } from "./flujo.js";
+import { crearFlujo } from "./flujo.js?v=20261212";
 import { crearUI } from "./ui.js";
 import { vigilarAbandono } from "./analitica.js";
 

@@ -6,9 +6,9 @@ import os, json, io
 
 SITE   = "https://carlostolentino.pe"
 MAIL   = "ctolentino@tolentinoyasociados.pe"
-TEL    = "+51944256912"
-TEL_TXT= "944256912"
-WA     = "51944256912"
+TEL    = "+51994182590"
+TEL_TXT= "994182590"
+WA     = "51994182590"
 WA_MSG = "Hola%20Dr.%20Tolentino%2C%20quisiera%20una%20consulta."
 REV    = "2026-08-27"
 REV_TXT= "27 de agosto de 2026"
@@ -167,7 +167,7 @@ def footer(revisado=True):
   <button class="form" type="button" data-sol-abrir>{ICON["chat"]} Asistente</button>
 </div>
 
-<script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/main.js?v=20261212" defer></script>
 <script>
 /* El asistente se carga cuando la página ya terminó: no compite con la imagen principal. */
 addEventListener("load", function () {{
@@ -175,7 +175,7 @@ addEventListener("load", function () {{
     var hoja = document.createElement("link");
     hoja.rel = "stylesheet";
     hoja.href = "/assets/css/asistente.css";
-    hoja.onload = hoja.onerror = function () {{ import("/assets/js/asistente/index.js"); }};
+    hoja.onload = hoja.onerror = function () {{ import("/assets/js/asistente/index.js?v=20261212"); }};
     document.head.appendChild(hoja);
   }};
   "requestIdleCallback" in window ? requestIdleCallback(cargar, {{ timeout: 2000 }}) : setTimeout(cargar, 400);
@@ -1463,7 +1463,7 @@ HERRAMIENTAS_MAIN = r'''<main id="contenido">
       </nav>
       <h1>Herramientas gratis para empresarios y trabajadores</h1>
       <p class="lead">Calculadoras laborales y financieras, y modelos de documentos listos para descargar. Sin registro y sin costo. Si el resultado te genera dudas, revisamos tu caso en un primer contacto de 15 minutos.</p>
-      <a class="btn btn-primary" href="https://wa.me/51944256912?text=Hola%20Dr.%20Tolentino%2C%20vengo%20de%20sus%20herramientas%20gratis%20y%20quisiera%20una%20consulta." target="_blank" rel="noopener">Consultar por WhatsApp <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a>
+      <a class="btn btn-primary" href="https://wa.me/51994182590?text=Hola%20Dr.%20Tolentino%2C%20vengo%20de%20sus%20herramientas%20gratis%20y%20quisiera%20una%20consulta." target="_blank" rel="noopener">Consultar por WhatsApp <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a>
     </div>
   </section>
   <section>
@@ -1471,7 +1471,7 @@ HERRAMIENTAS_MAIN = r'''<main id="contenido">
       <div class="tools" id="herramientas" aria-live="polite">
         <p class="tools-msg">Cargando herramientas…</p>
       </div>
-      <noscript><p class="tools-msg">Para ver las herramientas necesitas activar JavaScript. También puedes pedirlas por <a href="https://wa.me/51944256912">WhatsApp</a>.</p></noscript>
+      <noscript><p class="tools-msg">Para ver las herramientas necesitas activar JavaScript. También puedes pedirlas por <a href="https://wa.me/51994182590">WhatsApp</a>.</p></noscript>
       <p class="tools-upd">Última actualización: <span id="herr-upd">1 de diciembre de 2026</span>. Los resultados son referenciales y no reemplazan una asesoría para tu caso concreto.</p>
     </div>
   </section>
@@ -1481,7 +1481,7 @@ HERRAMIENTAS_MAIN = r'''<main id="contenido">
       <p>Si el cálculo muestra una contingencia con SUNAT o SUNAFIL, o un beneficio mal pagado, cuéntame tu caso y te digo qué opciones tienes.</p>
       <div class="acciones">
         <a class="btn btn-primary" href="/#contacto">Enviar mi consulta</a>
-        <a class="btn btn-ghost" href="https://wa.me/51944256912?text=Hola%20Dr.%20Tolentino%2C%20quisiera%20una%20consulta." target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        <a class="btn btn-ghost" href="https://wa.me/51994182590?text=Hola%20Dr.%20Tolentino%2C%20quisiera%20una%20consulta." target="_blank" rel="noopener">Escribir por WhatsApp</a>
       </div>
     </div>
   </section>
@@ -1540,7 +1540,7 @@ HERRAMIENTAS_MAIN = r'''<main id="contenido">
       if (f) document.getElementById("herr-upd").textContent = (+f[3]) + " de " + MESES[+f[2] - 1] + " de " + f[1];
     })
     .catch(function () {
-      caja.innerHTML = '<p class="tools-msg">No se pudo cargar la lista. Escríbeme por <a href="https://wa.me/51944256912">WhatsApp</a> y te envío la herramienta que necesitas.</p>';
+      caja.innerHTML = '<p class="tools-msg">No se pudo cargar la lista. Escríbeme por <a href="https://wa.me/51994182590">WhatsApp</a> y te envío la herramienta que necesitas.</p>';
     });
 })();
 </script>'''

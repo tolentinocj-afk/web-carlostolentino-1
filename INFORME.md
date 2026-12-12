@@ -152,8 +152,8 @@ declara entre cinco y siete nodos correctamente enlazados por `@id`.
 
 ### Búsquedas de comprobación
 No existe ninguna aparición de `REEMPLAZAR-DOMINIO.com`, de "Vista previa" ni del número 944 500 769
-del estudio. El único teléfono publicado es el 944256912, en tres formatos coherentes:
-`tel:+51944256912`, `wa.me/51944256912` y el texto visible.
+del estudio. El único teléfono publicado es el 994182590, en tres formatos coherentes:
+`tel:+51994182590`, `wa.me/51994182590` y el texto visible. (Actualizado el 12/12/2026: el número anterior 944256912 se reemplazó por 994182590 en todo el sitio.)
 
 ### Lo que no pude probar aquí
 El envío real del formulario. Mi entorno bloquea la salida hacia `api.web3forms.com`, de modo que la

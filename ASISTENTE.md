@@ -295,7 +295,7 @@ prudente y que conviene cerrar.
    atención. Hoy Sol deriva a WhatsApp.
 3. **Horario de atención real** para redactar el tiempo de respuesta con precisión. La
    entrada `tiempo-respuesta` de la base tiene una redacción genérica.
-4. **Casilla de destino de las derivaciones.** Hoy todo va a WhatsApp 944256912 y al correo
+4. **Casilla de destino de las derivaciones.** Hoy todo va a WhatsApp 994182590 y al correo
    del formulario. Confirmar si debe existir un destino distinto para el chat.
 5. **Herramienta de analítica.** El módulo emite eventos a `dataLayer` y a `sol:evento`,
    pero no hay contenedor de GTM ni propiedad de medición instalada. Falta el

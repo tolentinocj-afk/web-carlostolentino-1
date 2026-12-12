@@ -18,7 +18,7 @@ import {
   darConsentimiento, guardarEstado, leerEstado, borrarEstado, AVISO_DATOS
 } from "./privacidad.js";
 
-const WA = "51944256912";
+const WA = "51994182590";
 const AVISO_ORIENTACION =
   "Esto es una orientación inicial, no una asesoría legal formal, y no crea una relación " +
   "abogado-cliente.";
@@ -304,7 +304,7 @@ export function crearFlujo() {
     return {
       mensajes: [sol(
         "<p>Con gusto. Prefiero no darte una respuesta imprecisa: tu consulta la puede revisar directamente el estudio.</p>" +
-        '<p>Puedes escribir por WhatsApp al <a href="' + enlaceWhatsApp() + '" target="_blank" rel="noopener">944256912</a>, ' +
+        '<p>Puedes escribir por WhatsApp al <a href="' + enlaceWhatsApp() + '" target="_blank" rel="noopener">994182590</a>, ' +
         'enviar tu caso por el <a href="/#contacto">formulario de la web</a> o escribir a ' +
         '<a href="mailto:ctolentino@tolentinoyasociados.pe">ctolentino@tolentinoyasociados.pe</a>. ' +
         "Las consultas se responden dentro de las 24 horas hábiles.</p>")],

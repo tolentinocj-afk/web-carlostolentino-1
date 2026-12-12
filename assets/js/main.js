@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var WA_NUMBER = "51944256912";
+  var WA_NUMBER = "51994182590";
   var MAIL = "ctolentino@tolentinoyasociados.pe";
 
   /* ---------- año del footer ---------- */
