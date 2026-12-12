@@ -210,6 +210,21 @@
         if (res && res.success) {
           form.reset();
           setMsg("Consulta recibida. Te respondo dentro de las siguientes 24 horas hábiles.", "ok");
+          if (datos.canal === "WhatsApp") {
+            var aviso = document.createElement("p");
+            aviso.textContent = "Si prefieres, envíame también el resumen por WhatsApp para atenderte más rápido.";
+            var caja = document.createElement("div");
+            caja.className = "fallback-actions";
+            var enlace = document.createElement("a");
+            enlace.className = "btn btn-primary";
+            enlace.target = "_blank";
+            enlace.rel = "noopener";
+            enlace.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(resumen(datos));
+            enlace.textContent = "Enviar por WhatsApp";
+            caja.appendChild(enlace);
+            msg.appendChild(aviso);
+            msg.appendChild(caja);
+          }
         } else {
           respaldo(datos, "No se pudo enviar el formulario. Puedes hacerme llegar la consulta por estas vías.");
         }

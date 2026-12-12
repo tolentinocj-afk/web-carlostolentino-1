@@ -167,7 +167,7 @@ def footer(revisado=True):
   <button class="form" type="button" data-sol-abrir>{ICON["chat"]} Asistente</button>
 </div>
 
-<script src="/assets/js/main.js?v=20261212" defer></script>
+<script src="/assets/js/main.js?v=20261212b" defer></script>
 <script>
 /* El asistente se carga cuando la página ya terminó: no compite con la imagen principal. */
 addEventListener("load", function () {{
