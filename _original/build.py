@@ -141,7 +141,7 @@ def footer(revisado=True):
         <p class="name">Carlos Tolentino Béjar</p>
         <p>Abogado y Contador Público Colegiado</p>
         <p>CAL 99302 | CCPL 47524</p>
-        <p>Gerente General de Estudio Tolentino &amp; Asociados S.A.C.</p>
+        <p>Gerente General de Estudio Tolentino S.A.C.</p>
       </div>
       <nav aria-label="Servicios">
 {slinks}
@@ -243,8 +243,8 @@ def organization():
     return {
         "@type": "Organization",
         "@id": ORG_ID,
-        "name": "Estudio Tolentino & Asociados S.A.C.",
-        "legalName": "Estudio Tolentino & Asociados S.A.C.",
+        "name": "Estudio Tolentino S.A.C.",
+        "legalName": "Estudio Tolentino S.A.C.",
         "taxID": "20610995668",
         "founder": {"@id": PERSON_ID},
         "employee": {"@id": PERSON_ID},
@@ -482,7 +482,7 @@ def build_home():
              ("2016","Maestría en Tributación y Política Fiscal, Universidad Nacional Mayor de San Marcos."),
              ("2024","Abogado por la Universidad Tecnológica del Perú. Colegiatura CAL 99302."),
              ("2024","MBA por CENTRUM PUCP."),
-             ("Actualidad","Gerente General de Estudio Tolentino &amp; Asociados S.A.C. y director del Instituto Peruano de Derecho y Gestión Empresarial.")]
+             ("Actualidad","Gerente General de Estudio Tolentino S.A.C. y director del Instituto Peruano de Derecho y Gestión Empresarial.")]
     hitos_html = "\n".join(f'          <li><b>{a}</b> <span>{b}</span></li>' for a,b in hitos)
 
     materias = ["Tributaria y defensa ante SUNAT","Tributos municipales","Devolución de impuestos",
@@ -1623,7 +1623,7 @@ Sitemap: {SITE}/sitemap.xml
 > Abogado (CAL 99302) y Contador Público Colegiado (CCPL 47524) en Lima, Perú.
 > Defensa tributaria ante SUNAT y municipalidades, materia laboral ante SUNAFIL, societaria,
 > civil, aduanera, penal económica, contable y financiera. Gerente General de
-> Estudio Tolentino & Asociados S.A.C.
+> Estudio Tolentino S.A.C.
 
 Contacto: {MAIL} | (+51) {TEL_TXT} | Av. La Paz 1150, San Miguel, Lima, Perú.
 Primer contacto de 10 a 15 minutos sin costo. Respuesta dentro de las 24 horas hábiles.
