@@ -1630,6 +1630,7 @@ Sitemap: {SITE}/sitemap.xml
 > Estudio Tolentino S.A.C.
 
 Contacto: {MAIL} | (+51) {TEL_TXT} | Av. La Paz 1150, San Miguel, Lima, Perú.
+WhatsApp: https://wa.me/{WA}
 Primer contacto de 10 a 15 minutos sin costo. Respuesta dentro de las 24 horas hábiles.
 Última revisión del contenido: {REV_TXT}.
 
