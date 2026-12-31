@@ -50,7 +50,7 @@ SERVICIOS = [
     ("/servicios-contables-empresas/","Servicios contables para empresas"),
 ]
 
-def head(title, desc, path, image="/assets/images/og-carlos-tolentino.jpg", extra=""):
+def head(title, desc, path, image="/assets/images/og-carlos-tolentino.jpg?v=20261231", extra=""):
     canon = SITE + path
     return f'''<!DOCTYPE html>
 <html lang="es-PE" class="no-js">
@@ -267,7 +267,7 @@ def legalservice():
         "@id": SITE + "/#servicio",
         "name": "Carlos Tolentino Béjar, abogado tributario y contador",
         "url": SITE + "/",
-        "image": SITE + "/assets/images/og-carlos-tolentino.jpg",
+        "image": SITE + "/assets/images/og-carlos-tolentino.jpg?v=20261231",
         "email": "mailto:" + MAIL,
         "telephone": TEL,
         "priceRange": "Honorarios cotizados por caso",
@@ -289,7 +289,7 @@ def webpage(path, title, desc, breadcrumb_id=None):
             "isPartOf": {"@id": SITE_ID}, "about": {"@id": PERSON_ID},
             "dateModified": REV,
             "primaryImageOfPage": {"@type": "ImageObject",
-                                   "url": SITE + "/assets/images/og-carlos-tolentino.jpg",
+                                   "url": SITE + "/assets/images/og-carlos-tolentino.jpg?v=20261231",
                                    "width": 1200, "height": 630}}
     if breadcrumb_id:
         node["breadcrumb"] = {"@id": breadcrumb_id}
@@ -479,9 +479,9 @@ def build_home():
         </div>''' for n,t,d in pasos)
 
     hitos = [("Desde 2013","Ejercicio profesional continuo en asesoría tributaria, contable y financiera."),
-             ("2016","Maestría en Tributación y Política Fiscal, Universidad Nacional Mayor de San Marcos."),
+             ("2014 a 2016","Egresado de la Maestría en Política y Gestión Tributaria, mención Auditoría Tributaria, UNMSM."),
              ("2024","Abogado por la Universidad Tecnológica del Perú. Colegiatura CAL 99302."),
-             ("2024","MBA por CENTRUM PUCP."),
+             ("Desde 2025","MBA en curso, CENTRUM PUCP."),
              ("Actualidad","Gerente General de Estudio Tolentino S.A.C. y director del Instituto Peruano de Derecho y Gestión Empresarial.")]
     hitos_html = "\n".join(f'          <li><b>{a}</b> <span>{b}</span></li>' for a,b in hitos)
 
@@ -528,8 +528,8 @@ def build_home():
       <ul>
         <li><b>CAL 99302</b> Colegio de Abogados de Lima</li>
         <li><b>CCPL 47524</b> Colegio de Contadores Públicos de Lima</li>
-        <li><b>MBA</b> CENTRUM PUCP</li>
-        <li><b>Maestría</b> Tributación y Política Fiscal, UNMSM</li>
+        <li><b>MBA en curso</b> CENTRUM PUCP</li>
+        <li><b>Egresado de maestría</b> Política y Gestión Tributaria, UNMSM</li>
         <li><b>Perito Contable Judicial</b></li>
         <li><b>Auditor Financiero</b></li>
         <li><b>Conciliador Extrajudicial</b></li>
@@ -599,9 +599,10 @@ def build_home():
         <p>Nací en Chilca, un distrito pequeño al sur de Lima, y de niño trabajé en un mercado mientras
           estudiaba en un colegio público. No heredé una carrera ni un despacho: los construí estudiando
           de noche, trabajando de día y sosteniendo cada paso con disciplina.</p>
-        <p>Me titulé como Contador Público y años después como Abogado. Sumé una maestría en Tributación
-          y Política Fiscal en la UNMSM y un MBA en CENTRUM PUCP, y me acredité como Perito Contable
-          Judicial, Auditor Financiero y Conciliador Extrajudicial. Desde 2013 ejerzo de forma continua.</p>
+        <p>Me titulé como Contador Público y años después como Abogado. Culminé los estudios de maestría
+          en Política y Gestión Tributaria en la UNMSM y curso un MBA en CENTRUM PUCP. Además, me acredité
+          como Perito Contable Judicial, Auditor Financiero y Conciliador Extrajudicial. Desde 2013 ejerzo
+          de forma continua.</p>
         <p>Ese origen define mi forma de trabajar: hablo claro, acompaño al cliente en cada etapa del caso
           y entiendo de verdad la realidad de la empresa peruana, sobre todo la de la micro y pequeña
           empresa que sostiene a una familia entera.</p>
@@ -1572,6 +1573,9 @@ def build_support():
     write("/sitemap.xml",
           '<?xml version="1.0" encoding="UTF-8"?>\n'
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "\n</urlset>\n")
+
+    # Verificación de Google Search Console: el contenido debe ser exactamente este.
+    write("/google771572c19f7f36a4.html", "google-site-verification: google771572c19f7f36a4.html")
 
     write("/robots.txt", f"""# carlostolentino.pe
 User-agent: *
