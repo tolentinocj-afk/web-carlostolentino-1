@@ -14,6 +14,8 @@ defensa-sunafil/                    Página de servicio
 derecho-societario/                 Página de servicio
 abogado-aduanero/                   Página de servicio
 servicios-contables-empresas/       Página de servicio
+sobre-mi/                           Historia, formación y credenciales
+herramientas-gratis/                Calculadoras y modelos (ver abajo)
 politica-de-privacidad/             Política de privacidad
 assets/css/styles.css               Hoja de estilos única
 assets/js/main.js                   JavaScript de la página
@@ -38,7 +40,7 @@ limpia: `carlostolentino.pe/defensa-ante-sunat/`.
 ## Cómo editar
 
 Para cambios pequeños, edita directamente el `index.html` que corresponda. Ten en cuenta que
-la cabecera, el menú y el pie se repiten en las nueve páginas: si cambias un dato de contacto,
+la cabecera, el menú y el pie se repiten en las once páginas: si cambias un dato de contacto,
 cámbialo en todas.
 
 Para cambios que afecten a todas las páginas a la vez conviene usar el generador:
@@ -47,9 +49,10 @@ Para cambios que afecten a todas las páginas a la vez conviene usar el generado
 python3 _original/build.py     # ejecutar desde la raíz del proyecto
 ```
 
-Reescribe las nueve páginas más `robots.txt`, `sitemap.xml`, `manifest.webmanifest` y `llms.txt`
+Reescribe las once páginas más `robots.txt`, `sitemap.xml`, `manifest.webmanifest` y `llms.txt`
 a partir de un solo archivo de contenido. Ahí están centralizados el teléfono, el correo, la
-dirección, la fecha de revisión y la Access Key del formulario. No modifica el CSS ni el JS.
+dirección, la fecha de revisión y la Access Key del formulario. La vigencia de la política de
+privacidad tiene su propia variable (`PRIVACIDAD_TXT`) y no cambia con la fecha de revisión. No modifica el CSS ni el JS.
 
 ## Herramientas gratis (agregar o quitar recursos)
 

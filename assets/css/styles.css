@@ -5,12 +5,12 @@
 
 @font-face{
   font-family:"Source Serif 4";
-  src:url("../fonts/source-serif-4.woff2") format("woff2-variations");
+  src:url("../fonts/source-serif-4-latin.woff2") format("woff2-variations");
   font-weight:200 900;font-style:normal;font-display:swap;
 }
 @font-face{
   font-family:"Inter Tight";
-  src:url("../fonts/inter-tight.woff2") format("woff2-variations");
+  src:url("../fonts/inter-tight-latin.woff2") format("woff2-variations");
   font-weight:100 900;font-style:normal;font-display:swap;
 }
 
@@ -83,6 +83,9 @@ p,ul,ol{margin:0}
 section{padding-block:clamp(52px,7vw,104px)}
 .lead{font-size:1.03rem;color:var(--ink-2);max-width:62ch}
 .h2{font-size:clamp(1.6rem,4.2vw,2.4rem)}
+.h2+.lead{margin-top:14px}
+.intro{max-width:62ch}
+.visually-hidden{position:absolute;left:-9999px}
 .h3{font-size:clamp(1.2rem,2.6vw,1.45rem)}
 .rule{width:52px;height:2px;background:var(--accent);border:0;margin:0 0 24px}
 .eyebrow{font-size:.85rem;color:var(--accent-strong);font-weight:500;margin-bottom:10px}
@@ -216,6 +219,7 @@ body.menu-open{overflow:hidden}
 }
 
 /* ---------- casos ---------- */
+.casos-lista{margin-top:36px}
 .caso{display:grid;gap:6px;padding-block:26px;border-top:1px solid var(--line)}
 .caso:last-of-type{border-bottom:1px solid var(--line)}
 .caso .num{font-family:"Source Serif 4",serif;font-size:1.25rem;color:var(--accent-strong)}
@@ -258,6 +262,12 @@ body.menu-open{overflow:hidden}
 .hitos li{display:grid;grid-template-columns:70px 1fr;gap:14px;font-size:.93rem;color:var(--ink-2);
   padding-bottom:12px;border-bottom:1px solid var(--line)}
 .hitos b{color:var(--ink);font-weight:600}
+.hitos.anchos li{grid-template-columns:104px 1fr}
+.perfil .portrait{margin:32px 0 18px;max-width:280px}
+.perfil-datos{display:grid;gap:44px}
+.perfil-datos>*{min-width:0}
+.perfil-datos h2{font-size:clamp(1.4rem,3.4vw,1.9rem)}
+@media (min-width:820px){.perfil-datos{grid-template-columns:repeat(2,minmax(0,1fr));gap:52px clamp(28px,5vw,64px)}}
 @media (min-width:820px){
   .tray-grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(28px,5vw,64px)}
   .tray-texto{padding-top:34px}
@@ -268,7 +278,7 @@ body.menu-open{overflow:hidden}
 .faq{background:var(--bg-alt)}
 .faq-list{margin-top:32px;border-top:1px solid var(--line)}
 .faq-item{border-bottom:1px solid var(--line)}
-.faq-item h3{font-size:1.05rem;margin:0}
+.faq-item h3{display:inline;font-size:inherit;margin:0}
 .faq-item summary{
   list-style:none;cursor:pointer;padding:20px 40px 20px 0;position:relative;
   font-family:"Source Serif 4",serif;font-size:1.05rem;font-weight:600;color:var(--ink)}
@@ -310,6 +320,10 @@ form.consulta{background:var(--surface);border:1px solid var(--line);border-radi
 .row2{display:grid;gap:17px}
 @media (min-width:600px){.row2{grid-template-columns:1fr 1fr}}
 label{font-size:.85rem;font-weight:500;color:var(--ink)}
+fieldset.field{border:0;padding:0;margin-inline:0}
+legend{font-size:.85rem;font-weight:500;padding:0;margin-bottom:6px}
+form.consulta button[type="submit"]{width:100%}
+.consent-wrap .err{margin:-12px 0 18px}
 .hint{font-size:.78rem;color:var(--ink-2)}
 input,select,textarea{
   font:inherit;font-size:16px;color:var(--ink);background:var(--bg);

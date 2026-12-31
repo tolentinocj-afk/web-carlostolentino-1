@@ -10,8 +10,10 @@ TEL    = "+51994182590"
 TEL_TXT= "994182590"
 WA     = "51994182590"
 WA_MSG = "Hola%20Dr.%20Tolentino%2C%20quisiera%20una%20consulta."
-REV    = "2026-08-27"
-REV_TXT= "27 de agosto de 2026"
+REV    = "2026-12-31"
+REV_TXT= "31 de diciembre de 2026"
+# Vigencia de la política de privacidad: solo cambia si cambia la política.
+PRIVACIDAD_TXT = "27 de agosto de 2026"
 ACCESS_KEY = "c8adfba4-8d2b-4cdb-b368-1652ff09aaf6"
 
 ICON = {
@@ -32,13 +34,14 @@ NAV = [
     ("/#areas", "Áreas de práctica"),
     ("/#casos", "Casos"),
     ("/#metodo", "Cómo trabajo"),
-    ("/#trayectoria", "Trayectoria"),
+    ("/sobre-mi/", "Trayectoria"),
     ("/#faq", "Preguntas frecuentes"),
     ("/herramientas-gratis/", "Herramientas gratis"),
     ("/#contacto", "Contacto"),
 ]
 
 HERRAMIENTAS = ("/herramientas-gratis/", "Herramientas gratis")
+SOBRE_MI = ("/sobre-mi/", "Trayectoria")
 
 SERVICIOS = [
     ("/abogado-tributario-lima/",     "Abogado tributario en Lima"),
@@ -83,9 +86,9 @@ def head(title, desc, path, image="/assets/images/og-carlos-tolentino.jpg?v=2026
 <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="preload" href="/assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/styles.css?v=20261201">
+<link rel="preload" href="/assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/styles.css?v=20261231">
 <script>
 document.documentElement.classList.remove("no-js");
 try{{var t=localStorage.getItem("ctb-theme");if(t==="dark"||t==="light"){{document.documentElement.setAttribute("data-theme",t);}}}}catch(e){{}}
@@ -133,7 +136,7 @@ def header():
 
 def footer(revisado=True):
     rev = f'<p class="revisado">Contenido revisado por Carlos Tolentino Béjar, CAL 99302 y CCPL 47524. Última revisión: {REV_TXT}.</p>' if revisado else ""
-    slinks = "\n".join(f'          <a href="{h}">{t}</a>' for h, t in SERVICIOS + [HERRAMIENTAS])
+    slinks = "\n".join(f'          <a href="{h}">{t}</a>' for h, t in SERVICIOS + [HERRAMIENTAS, SOBRE_MI])
     return f'''<footer>
   <div class="wrap">
     <div class="foot-grid">
@@ -236,7 +239,8 @@ def person():
         "knowsLanguage": "es",
         "areaServed": {"@type": "Country", "name": "Perú"},
         "sameAs": ["https://www.linkedin.com/in/carlos-tolentino-bejar-a5110a85/",
-                   "https://www.facebook.com/profile.php?id=100063556713350"]
+                   "https://www.facebook.com/profile.php?id=100063556713350",
+                   "https://orcid.org/0009-0004-8553-0779"]
     }
 
 def organization():
@@ -263,14 +267,14 @@ def website():
 
 def legalservice():
     return {
-        "@type": "ProfessionalService",
+        "@type": ["LegalService", "AccountingService"],
         "@id": SITE + "/#servicio",
         "name": "Carlos Tolentino Béjar, abogado tributario y contador",
         "url": SITE + "/",
+        "logo": SITE + "/assets/images/icon-512.png",
         "image": SITE + "/assets/images/og-carlos-tolentino.jpg?v=20261231",
         "email": "mailto:" + MAIL,
         "telephone": TEL,
-        "priceRange": "Honorarios cotizados por caso",
         "founder": {"@id": PERSON_ID},
         "provider": {"@id": PERSON_ID},
         "parentOrganization": {"@id": ORG_ID},
@@ -283,8 +287,8 @@ def legalservice():
                    "https://www.facebook.com/profile.php?id=100063556713350"]
     }
 
-def webpage(path, title, desc, breadcrumb_id=None):
-    node = {"@type": "WebPage", "@id": SITE + path + "#webpage", "url": SITE + path,
+def webpage(path, title, desc, breadcrumb_id=None, tipo="WebPage"):
+    node = {"@type": tipo, "@id": SITE + path + "#webpage", "url": SITE + path,
             "name": title, "description": desc, "inLanguage": "es-PE",
             "isPartOf": {"@id": SITE_ID}, "about": {"@id": PERSON_ID},
             "dateModified": REV,
@@ -293,6 +297,8 @@ def webpage(path, title, desc, breadcrumb_id=None):
                                    "width": 1200, "height": 630}}
     if breadcrumb_id:
         node["breadcrumb"] = {"@id": breadcrumb_id}
+    if tipo == "ProfilePage":
+        node["mainEntity"] = {"@id": PERSON_ID}
     return node
 
 def breadcrumb(path, name):
@@ -318,7 +324,7 @@ def faq_html(faqs):
     out = ['<div class="faq-list">']
     for q, _, html in faqs:
         out.append(f'''  <details class="faq-item">
-    <summary><h3 style="display:inline;font-size:inherit">{q}</h3></summary>
+    <summary><h3>{q}</h3></summary>
     <div class="answer">
 {html}
     </div>
@@ -332,6 +338,31 @@ def write(path, content):
     with io.open(full, "w", encoding="utf-8") as f:
         f.write(content)
     print("escrito:", path, len(content), "bytes")
+
+# =====================================================================
+#  TRAYECTORIA (la usan la portada y /sobre-mi/)
+# =====================================================================
+HISTORIA = """        <p>Nací en Chilca, un distrito pequeño al sur de Lima, y de niño trabajé en un mercado mientras
+          estudiaba en un colegio público. No heredé una carrera ni un despacho: los construí estudiando
+          de noche, trabajando de día y sosteniendo cada paso con disciplina.</p>
+        <p>Me titulé como Contador Público y años después como Abogado. Culminé los estudios de maestría
+          en Política y Gestión Tributaria en la UNMSM y curso un MBA en CENTRUM PUCP. Además, me acredité
+          como Perito Contable Judicial, Auditor Financiero y Conciliador Extrajudicial. Desde 2013 ejerzo
+          de forma continua.</p>
+        <p>Ese origen define mi forma de trabajar: hablo claro, acompaño al cliente en cada etapa del caso
+          y entiendo de verdad la realidad de la empresa peruana, sobre todo la de la micro y pequeña
+          empresa que sostiene a una familia entera.</p>
+"""
+
+EJERCICIO = ("Desde 2013","Ejercicio profesional continuo en asesoría tributaria, contable y financiera.")
+MAESTRIA  = ("2014 a 2016","Egresado de la Maestría en Política y Gestión Tributaria, mención Auditoría Tributaria, UNMSM.")
+ABOGADO   = ("2024","Abogado por la Universidad Tecnológica del Perú. Colegiatura CAL 99302.")
+MBA       = ("Desde 2025","MBA en curso, CENTRUM PUCP.")
+CARGOS    = ("Actualidad","Gerente General de Estudio Tolentino S.A.C. y director del Instituto Peruano de Derecho y Gestión Empresarial.")
+HITOS     = [EJERCICIO, MAESTRIA, ABOGADO, MBA, CARGOS]
+
+def lista_hitos(hitos):
+    return "\n".join(f'          <li><b>{a}</b> <span>{b}</span></li>' for a,b in hitos)
 
 # =====================================================================
 #  PORTADA
@@ -381,7 +412,7 @@ FAQ_HOME = [
 ]
 
 def build_home():
-    title = "Abogado Tributario y Contador en Lima | Carlos Tolentino"
+    title = "Abogado y contador en Lima | Carlos Tolentino Béjar"
     desc  = ("Abogado y contador en Lima. Defensa ante SUNAT, SUNAFIL y municipalidades, "
              "asesoría societaria, contable y financiera para empresas.")
     ld = jsonld(person(), organization(), website(), legalservice(),
@@ -478,12 +509,7 @@ def build_home():
           <p>{d}</p>
         </div>''' for n,t,d in pasos)
 
-    hitos = [("Desde 2013","Ejercicio profesional continuo en asesoría tributaria, contable y financiera."),
-             ("2014 a 2016","Egresado de la Maestría en Política y Gestión Tributaria, mención Auditoría Tributaria, UNMSM."),
-             ("2024","Abogado por la Universidad Tecnológica del Perú. Colegiatura CAL 99302."),
-             ("Desde 2025","MBA en curso, CENTRUM PUCP."),
-             ("Actualidad","Gerente General de Estudio Tolentino S.A.C. y director del Instituto Peruano de Derecho y Gestión Empresarial.")]
-    hitos_html = "\n".join(f'          <li><b>{a}</b> <span>{b}</span></li>' for a,b in hitos)
+    hitos_html = lista_hitos(HITOS)
 
     materias = ["Tributaria y defensa ante SUNAT","Tributos municipales","Devolución de impuestos",
                 "Laboral y SUNAFIL","Societaria y corporativa","Civil e inmobiliaria",
@@ -524,7 +550,7 @@ def build_home():
   <!-- ============ CREDENCIALES ============ -->
   <div class="creds">
     <div class="wrap">
-      <h2 class="visually-hidden" style="position:absolute;left:-9999px">Credenciales y acreditaciones</h2>
+      <h2 class="visually-hidden">Credenciales y acreditaciones</h2>
       <ul>
         <li><b>CAL 99302</b> Colegio de Abogados de Lima</li>
         <li><b>CCPL 47524</b> Colegio de Contadores Públicos de Lima</li>
@@ -540,10 +566,10 @@ def build_home():
   <!-- ============ ÁREAS ============ -->
   <section class="areas" id="areas">
     <div class="wrap">
-      <div class="rv" style="max-width:62ch">
+      <div class="rv intro">
         <hr class="rule">
         <h2 class="h2">Áreas de práctica</h2>
-        <p class="lead" style="margin-top:14px">Materias en las que asumo casos, de forma directa y con
+        <p class="lead">Materias en las que asumo casos, de forma directa y con
           responsabilidad personal sobre el expediente. La combinación de formación jurídica, contable,
           tributaria y financiera es lo que permite discutir el reparo y el registro que lo origina en un
           mismo escrito.</p>
@@ -557,13 +583,13 @@ def build_home():
   <!-- ============ CASOS ============ -->
   <section id="casos">
     <div class="wrap">
-      <div class="rv" style="max-width:62ch">
+      <div class="rv intro">
         <hr class="rule">
         <h2 class="h2">Casos representativos</h2>
-        <p class="lead" style="margin-top:14px">Una muestra del tipo de expedientes que llevo.
+        <p class="lead">Una muestra del tipo de expedientes que llevo.
           Los datos de los clientes se mantienen en reserva.</p>
       </div>
-      <div style="margin-top:36px">
+      <div class="casos-lista">
 {casos_html}
       </div>
       <p class="aviso">Casos referenciales. Cada situación se evalúa de manera individual y los resultados
@@ -575,10 +601,10 @@ def build_home():
   <!-- ============ MÉTODO ============ -->
   <section class="metodo" id="metodo">
     <div class="wrap">
-      <div class="rv" style="max-width:62ch">
+      <div class="rv intro">
         <hr class="rule">
         <h2 class="h2">Cómo trabajo</h2>
-        <p class="lead" style="margin-top:14px">Sin sorpresas en el honorario y sin promesas que el
+        <p class="lead">Sin sorpresas en el honorario y sin promesas que el
           expediente no pueda sostener.</p>
       </div>
       <div class="pasos">
@@ -596,17 +622,7 @@ def build_home():
         <p class="quote">Sé lo que significa empezar de cero, porque así empecé yo.</p>
       </div>
       <div class="rv tray-texto">
-        <p>Nací en Chilca, un distrito pequeño al sur de Lima, y de niño trabajé en un mercado mientras
-          estudiaba en un colegio público. No heredé una carrera ni un despacho: los construí estudiando
-          de noche, trabajando de día y sosteniendo cada paso con disciplina.</p>
-        <p>Me titulé como Contador Público y años después como Abogado. Culminé los estudios de maestría
-          en Política y Gestión Tributaria en la UNMSM y curso un MBA en CENTRUM PUCP. Además, me acredité
-          como Perito Contable Judicial, Auditor Financiero y Conciliador Extrajudicial. Desde 2013 ejerzo
-          de forma continua.</p>
-        <p>Ese origen define mi forma de trabajar: hablo claro, acompaño al cliente en cada etapa del caso
-          y entiendo de verdad la realidad de la empresa peruana, sobre todo la de la micro y pequeña
-          empresa que sostiene a una familia entera.</p>
-        <ul class="hitos">
+{HISTORIA}        <ul class="hitos">
 {hitos_html}
         </ul>
       </div>
@@ -618,10 +634,10 @@ def build_home():
   <!-- ============ FAQ ============ -->
   <section class="faq" id="faq">
     <div class="wrap">
-      <div class="rv" style="max-width:62ch">
+      <div class="rv intro">
         <hr class="rule">
         <h2 class="h2">Preguntas frecuentes</h2>
-        <p class="lead" style="margin-top:14px">Respuestas directas a las consultas que recibo con más
+        <p class="lead">Respuestas directas a las consultas que recibo con más
           frecuencia. Si tu caso no encaja en ninguna, escríbeme y lo vemos.</p>
       </div>
 {faq_html(FAQ_HOME)}
@@ -634,7 +650,7 @@ def build_home():
       <div class="rv">
         <hr class="rule">
         <h2 class="h2">Solicitar evaluación de mi caso</h2>
-        <p class="lead" style="margin-top:14px">Cuéntame qué entidad interviene y qué plazo tienes.
+        <p class="lead">Cuéntame qué entidad interviene y qué plazo tienes.
           Respondo dentro de las 24 horas hábiles. Atención presencial en Lima y remota a nivel nacional.</p>
 
         <div class="datos">
@@ -681,8 +697,8 @@ def build_home():
           <span class="err" id="err-contacto">Indica un teléfono o un correo.</span>
         </div>
 
-        <fieldset class="field" style="border:0;padding:0;margin-inline:0">
-          <legend style="font-size:.85rem;font-weight:500;padding:0;margin-bottom:6px">¿Por dónde prefieres que te responda?</legend>
+        <fieldset class="field">
+          <legend>¿Por dónde prefieres que te responda?</legend>
           <div class="canal">
             <label><input type="radio" name="canal" value="WhatsApp" checked> WhatsApp</label>
             <label><input type="radio" name="canal" value="Correo"> Correo</label>
@@ -711,10 +727,10 @@ def build_home():
             <span>Autorizo el tratamiento de mis datos personales para responder esta consulta, conforme a la
               Ley 29733 y a la <a href="/politica-de-privacidad/">política de privacidad</a>.</span>
           </label>
-          <span class="err" id="err-consent" style="margin:-12px 0 18px;display:none">Necesito tu autorización para responder.</span>
+          <span class="err" id="err-consent">Necesito tu autorización para responder.</span>
         </div>
 
-        <button class="btn btn-primary" type="submit" style="width:100%">Enviar consulta</button>
+        <button class="btn btn-primary" type="submit">Enviar consulta</button>
         <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -804,77 +820,82 @@ def rels(exclude):
 PAGES = []
 
 # ---------------------------------------------------------------- 1
+# Visión general de la asesoría tributaria. El procedimiento ante SUNAT (fiscalización, reclamación,
+# apelación, coactiva, detracciones y plazos) va solo en /defensa-ante-sunat/.
 PAGES.append(dict(
  slug="/abogado-tributario-lima/",
  crumb="Abogado tributario en Lima",
- title="Abogado Tributario en Lima | Carlos Tolentino Béjar",
- desc="Abogado tributario y contador público en Lima. Defensa ante SUNAT y municipalidades, fiscalizaciones, reclamaciones, apelaciones ante el Tribunal Fiscal y devoluciones.",
+ title="Abogado tributario en Lima | Carlos Tolentino Béjar",
+ desc="Abogado tributario en Lima para empresas y personas: planeamiento, consultoría, revisión preventiva y tributos municipales. Cuándo conviene buscar asesoría.",
  h1="Abogado tributario en Lima para empresas y personas",
- lead="Defensa técnica en materia tributaria con sustento contable propio: fiscalizaciones, reparos, multas, cobranza coactiva y devoluciones, ante SUNAT y ante las municipalidades.",
- service_name="Asesoría y defensa tributaria",
- service_desc="Defensa del contribuyente en fiscalizaciones, procedimiento contencioso tributario y solicitudes de devolución ante SUNAT y municipalidades del Perú.",
+ lead="Asesoría tributaria antes, durante y después de cada decisión: planeamiento, consultoría, revisión de contingencias y tributos municipales, con sustento contable propio.",
+ service_name="Asesoría tributaria",
+ service_desc="Planeamiento tributario, consultoría, revisión preventiva de contingencias y asesoría en tributos municipales para empresas y personas en el Perú.",
  faq_tema="asesoría tributaria",
- cta_title="¿Tienes una notificación de SUNAT sobre la mesa?",
- cta_text="El plazo corre desde el día siguiente de la notificación. Cuéntame qué documento recibiste y qué fecha figura en él, y te digo con franqueza qué alternativas tienes.",
- destacado="La ventaja de trabajar con un abogado que además es contador público colegiado es concreta: el reparo tributario casi siempre nace de un registro contable, y discutirlo exige leer el papel de trabajo del auditor, no solo la norma.",
+ cta_title="¿Vas a tomar una decisión con efecto tributario?",
+ cta_text="Cuéntame qué operación estás evaluando o qué duda tienes, y te digo con franqueza si necesitas asesoría y qué alcance tendría.",
+ destacado="La ventaja de trabajar con un abogado que además es contador público colegiado es concreta: una decisión tributaria se diseña con la norma, pero se sostiene con el registro contable. Reviso ambas cosas a la vez.",
  relacionados=rels("/abogado-tributario-lima/"),
  secciones=[
   ("Cuándo necesitas un abogado tributario",
-   """      <p>La mayoría de contribuyentes llama a un abogado tributario cuando ya tiene una deuda exigible.
-      Para entonces las alternativas se han reducido y encarecido. Estos son los momentos en que conviene
-      buscar asistencia:</p>
+   """      <p>La mayoría de contribuyentes busca un abogado tributario cuando ya tiene un problema. Conviene
+      hacerlo antes, en momentos como estos:</p>
       <ul>
-        <li>Recibiste una carta de presentación y el primer requerimiento de fiscalización.</li>
-        <li>Te notificaron una resolución de determinación, una resolución de multa o una orden de pago.</li>
-        <li>Se inició la cobranza coactiva o se trabó una medida cautelar sobre tus cuentas.</li>
-        <li>SUNAT dispuso el ingreso como recaudación de los fondos de tu cuenta de detracciones.</li>
-        <li>Tienes saldos a favor, percepciones, retenciones o ITAN sin aplicar que no logras recuperar.</li>
+        <li>Vas a constituir una empresa, cambiar de régimen tributario o iniciar una nueva línea de negocio.</li>
+        <li>Vas a comprar, vender, fusionar o cerrar una empresa, o a transferir un inmueble.</li>
+        <li>Vas a firmar un contrato de monto importante y no tienes claro su efecto en el IGV o en el
+        Impuesto a la Renta.</li>
+        <li>Quieres saber qué contingencias arrastra tu empresa antes de que las encuentre la administración.</li>
         <li>La municipalidad te reclama arbitrios o impuesto predial de periodos antiguos.</li>
+        <li>Recibiste una carta, un requerimiento o una resolución de SUNAT.</li>
       </ul>"""),
-  ("Qué comprende el servicio",
-   """      <p>Asumo el caso de extremo a extremo, desde la respuesta al primer requerimiento hasta la
-      instancia que corresponda:</p>
+  ("Planeamiento tributario",
+   """      <p>Planificar es elegir, entre las alternativas que la ley permite, la que mejor se ajusta a la
+      realidad del negocio. El trabajo consiste en:</p>
       <ul>
-        <li><strong>Fiscalización parcial y definitiva.</strong> Análisis del alcance, preparación del
-        sustento y respuesta escrita a cada requerimiento dentro del plazo.</li>
-        <li><strong>Procedimiento contencioso tributario.</strong> Reclamación ante SUNAT y apelación ante
-        el Tribunal Fiscal, con la argumentación construida sobre la evidencia contable.</li>
-        <li><strong>Devoluciones.</strong> Pagos indebidos o en exceso, saldo no aplicado del ITAN,
-        percepciones y retenciones del IGV.</li>
-        <li><strong>Cobranza coactiva.</strong> Revisión de la exigibilidad de la deuda, causales de
-        suspensión y conclusión del procedimiento.</li>
-        <li><strong>Tributación municipal.</strong> Arbitrios, impuesto predial y procedimientos ante la
-        administración tributaria municipal.</li>
-        <li><strong>Prevención.</strong> Revisión de contingencias antes de que lleguen a discutirse, que
-        siempre cuesta menos que la defensa.</li>
-      </ul>"""),
-  ("Plazos que no conviene dejar pasar",
-   """      <p>El procedimiento tributario peruano funciona con plazos cortos contados en días hábiles. Los
-      más relevantes, conforme al Código Tributario, son:</p>
-      <ul>
-        <li><strong>Reclamación:</strong> veinte días hábiles desde el día siguiente de la notificación
-        de la resolución de determinación, la resolución de multa o la orden de pago. Vencido ese plazo
-        la reclamación exige acreditar el pago previo de la deuda.</li>
-        <li><strong>Apelación ante el Tribunal Fiscal:</strong> quince días hábiles desde la notificación
-        de la resolución que resuelve la reclamación.</li>
-        <li><strong>Solicitudes de devolución:</strong> la administración cuenta con un plazo legal para
-        resolver, durante el cual normalmente requiere el sustento de lo solicitado.</li>
+        <li><strong>Régimen y estructura.</strong> Qué régimen corresponde a la empresa y cómo organizar sus
+        operaciones.</li>
+        <li><strong>Operaciones puntuales.</strong> Efecto tributario de una compraventa, un préstamo entre
+        vinculadas, un reparto de utilidades o una reorganización societaria, antes de ejecutarla.</li>
+        <li><strong>Sustento desde el inicio.</strong> Qué contratos, comprobantes y registros deben existir
+        para que la decisión pueda defenderse después.</li>
       </ul>
-      <p>Verifica siempre el plazo indicado en el propio acto notificado: existen supuestos con plazos
-      distintos y la fecha de notificación es la que manda. Puedes consultar el marco normativo en el
-      portal de <a href="https://www.sunat.gob.pe/" target="_blank" rel="noopener">SUNAT</a> y la
-      jurisprudencia administrativa en el <a href="https://www.mef.gob.pe/es/tribunal-fiscal" target="_blank" rel="noopener">Tribunal Fiscal</a>.</p>"""),
-  ("Cómo trabajo un caso tributario",
-   """      <p>El orden es siempre el mismo, porque funciona:</p>
-      <ol>
-        <li><strong>Lectura del acto notificado.</strong> Qué tributo, qué periodo, qué plazo y qué
-        fundamento invoca la administración.</li>
-        <li><strong>Auditoría del sustento.</strong> Revisión de comprobantes, contratos, bancarización,
-        registros y evidencia de la efectiva prestación o adquisición.</li>
-        <li><strong>Evaluación honesta del riesgo.</strong> Si el reparo tiene fundamento, conviene
-        saberlo antes de gastar en una defensa que no prosperará.</li>
-        <li><strong>Escrito y seguimiento.</strong> Presentación dentro del plazo y control de cada
-        vencimiento posterior.</li>
+      <p>Una estructura que solo existe en el papel no es planeamiento. Si la operación no tiene una razón
+      de negocio real, lo digo antes de empezar.</p>"""),
+  ("Consultoría y revisión preventiva",
+   """      <p>Para la empresa que ya opera y necesita respuestas concretas:</p>
+      <ul>
+        <li><strong>Absolución de consultas.</strong> Opinión escrita, con base legal, sobre el tratamiento de
+        una operación.</li>
+        <li><strong>Revisión de contingencias.</strong> Contraste entre lo declarado, lo registrado y lo
+        bancarizado, para corregir a tiempo lo que pueda corregirse.</li>
+        <li><strong>Revisión de contratos.</strong> Cláusulas tributarias, forma de pago y documentación de
+        respaldo.</li>
+        <li><strong>Saldos a favor.</strong> Identificación de importes recuperables, que se tramitan como
+        <a href="/devolucion-de-impuestos/">devolución de impuestos</a>.</li>
+      </ul>"""),
+  ("Tributos municipales",
+   """      <p>Los arbitrios y el impuesto predial se rigen por reglas propias, distintas de las que aplica
+      SUNAT. En esta materia reviso:</p>
+      <ul>
+        <li>La ordenanza que sustenta el cobro de los arbitrios.</li>
+        <li>La base con la que se calculó el impuesto predial y la declaración del predio.</li>
+        <li>La prescripción de los periodos antiguos y la validez de las notificaciones.</li>
+        <li>La cobranza coactiva municipal y la exigibilidad de la deuda.</li>
+      </ul>"""),
+  ("Si ya recibiste una notificación de SUNAT",
+   """      <p>En ese caso lo urgente es el plazo. Las etapas del procedimiento, los plazos para reclamar y
+      apelar, la cobranza coactiva y el ingreso como recaudación de las detracciones están explicados en la
+      página de <a href="/defensa-ante-sunat/">defensa ante SUNAT</a>.</p>"""),
+  ("Cómo trabajo una asesoría tributaria",
+   """      <ol>
+        <li><strong>Entender la operación.</strong> Qué quieres hacer, con quién, por cuánto y en qué fecha.</li>
+        <li><strong>Revisar el sustento.</strong> Contratos, comprobantes, registros y declaraciones
+        vinculadas.</li>
+        <li><strong>Comparar escenarios.</strong> Costo y riesgo de cada alternativa, con los números a la
+        vista.</li>
+        <li><strong>Entregar una recomendación.</strong> Por escrito, con su base legal y con los pasos que
+        siguen.</li>
       </ol>"""),
  ],
  faqs=[
@@ -882,10 +903,10 @@ PAGES.append(dict(
    "No existe una tarifa única: el honorario depende de la complejidad del caso, del monto en discusión y de la etapa en que se encuentra. Después del primer contacto sin costo se envía una propuesta escrita con alcance, entregables y honorario cerrado antes de iniciar cualquier actuación.",
    """      <p>No existe una tarifa única. El honorario depende de la complejidad, del monto en discusión y de la etapa procesal en que llega el caso.</p>
       <p>Después del primer contacto de diez a quince minutos sin costo, recibes una propuesta escrita con alcance, entregables y honorario definido antes de iniciar cualquier actuación.</p>"""),
-  ("¿Puedo enfrentar solo una fiscalización de SUNAT?",
-   "Legalmente sí, el contribuyente puede actuar por su cuenta. En la práctica el riesgo está en el sustento: la fiscalización se gana o se pierde por la calidad de la documentación presentada y por la forma en que se responde cada requerimiento, y esos escritos condicionan toda la discusión posterior.",
-   """      <p>Legalmente sí: el contribuyente puede actuar por su cuenta. El riesgo está en otra parte.</p>
-      <p>La fiscalización se define por la calidad del sustento presentado y por cómo se responde cada requerimiento. Lo que se declara y se entrega en esa etapa condiciona toda la discusión posterior en reclamación y apelación, y corregirlo después es mucho más caro que hacerlo bien la primera vez.</p>"""),
+  ("¿Qué diferencia hay entre un abogado tributario y un contador?",
+   "El contador registra las operaciones, prepara los estados financieros y presenta las declaraciones. El abogado tributario interpreta la norma, evalúa el riesgo legal de cada decisión y asume la defensa cuando hay una controversia. Ambas funciones se complementan, porque la posición legal necesita sustento contable.",
+   """      <p>El contador registra las operaciones, prepara los estados financieros y presenta las declaraciones. El abogado tributario interpreta la norma, evalúa el riesgo legal de cada decisión y asume la defensa cuando hay una controversia.</p>
+      <p>Ambas funciones se complementan, porque la posición legal necesita sustento contable. En mi caso, ejerzo las dos profesiones. Si lo que buscas es llevar la contabilidad, revisa los <a href="/servicios-contables-empresas/">servicios contables para empresas</a>.</p>"""),
   ("¿Atiende casos tributarios contra municipalidades?",
    "Sí. Los procedimientos por arbitrios, impuesto predial y cobranza coactiva municipal siguen reglas propias y suelen involucrar periodos antiguos donde la prescripción es una defensa central. Se revisa la validez de las notificaciones, la ordenanza que sustenta el tributo y la exigibilidad de la deuda.",
    """      <p>Sí. Los procedimientos por arbitrios, impuesto predial y cobranza coactiva municipal siguen reglas propias.</p>
@@ -896,7 +917,7 @@ PAGES.append(dict(
 PAGES.append(dict(
  slug="/defensa-ante-sunat/",
  crumb="Defensa ante SUNAT",
- title="Defensa ante SUNAT: Fiscalización, Reclamación y Apelación | Carlos Tolentino",
+ title="Defensa ante SUNAT y Tribunal Fiscal | Carlos Tolentino Béjar",
  desc="Defensa ante fiscalizaciones de SUNAT, reclamaciones, apelaciones ante el Tribunal Fiscal, cobranza coactiva e ingreso como recaudación de detracciones.",
  h1="Defensa ante SUNAT en fiscalización, reclamación y apelación",
  lead="Desde la respuesta al primer requerimiento hasta la apelación ante el Tribunal Fiscal, con la argumentación jurídica construida sobre el sustento contable de la operación observada.",
@@ -921,6 +942,22 @@ PAGES.append(dict(
         <li><strong>Vía judicial.</strong> Demanda contencioso administrativa cuando la vía
         administrativa se agota sin solución.</li>
       </ul>"""),
+  ("Plazos que no conviene dejar pasar",
+   """      <p>El procedimiento tributario peruano funciona con plazos cortos contados en días hábiles. Los
+      más relevantes, conforme al Código Tributario, son:</p>
+      <ul>
+        <li><strong>Reclamación:</strong> veinte días hábiles desde el día siguiente de la notificación
+        de la resolución de determinación, la resolución de multa o la orden de pago. Vencido ese plazo
+        la reclamación exige acreditar el pago previo de la deuda.</li>
+        <li><strong>Apelación ante el Tribunal Fiscal:</strong> quince días hábiles desde la notificación
+        de la resolución que resuelve la reclamación.</li>
+        <li><strong>Solicitudes de devolución:</strong> la administración cuenta con un plazo legal para
+        resolver, durante el cual normalmente requiere el sustento de lo solicitado.</li>
+      </ul>
+      <p>Verifica siempre el plazo indicado en el propio acto notificado: existen supuestos con plazos
+      distintos y la fecha de notificación es la que manda. Puedes consultar el marco normativo en el
+      portal de <a href="https://www.sunat.gob.pe/" target="_blank" rel="noopener">SUNAT</a> y la
+      jurisprudencia administrativa en el <a href="https://www.mef.gob.pe/es/tribunal-fiscal" target="_blank" rel="noopener">Tribunal Fiscal</a>.</p>"""),
   ("Reparos más frecuentes y cómo se desvirtúan",
    """      <p>Los reparos que veo con mayor frecuencia en fiscalizaciones a empresas medianas y pequeñas:</p>
       <ul>
@@ -962,6 +999,10 @@ PAGES.append(dict(
    "La reclamación presentada fuera del plazo de veinte días hábiles todavía es admisible, pero se exige acreditar el pago previo de la totalidad de la deuda reclamada actualizada. Además, la deuda se vuelve exigible y puede iniciarse la cobranza coactiva, con embargos sobre cuentas y bienes.",
    """      <p>La reclamación fuera del plazo de veinte días hábiles sigue siendo admisible, pero se exige acreditar el pago previo de la totalidad de la deuda reclamada actualizada. Para muchas empresas eso equivale a perder la posibilidad práctica de discutir.</p>
       <p>Además, la deuda se vuelve exigible y puede iniciarse la cobranza coactiva, con embargos sobre cuentas bancarias y bienes. Por eso el primer dato que pido siempre es la fecha de notificación.</p>"""),
+  ("¿Puedo enfrentar solo una fiscalización de SUNAT?",
+   "Legalmente sí, el contribuyente puede actuar por su cuenta. En la práctica el riesgo está en el sustento: la fiscalización se gana o se pierde por la calidad de la documentación presentada y por la forma en que se responde cada requerimiento, y esos escritos condicionan toda la discusión posterior.",
+   """      <p>Legalmente sí: el contribuyente puede actuar por su cuenta. El riesgo está en otra parte.</p>
+      <p>La fiscalización se define por la calidad del sustento presentado y por cómo se responde cada requerimiento. Lo que se declara y se entrega en esa etapa condiciona toda la discusión posterior en reclamación y apelación, y corregirlo después es mucho más caro que hacerlo bien la primera vez.</p>"""),
   ("¿SUNAT puede embargar mis cuentas sin avisar?",
    "Dentro del procedimiento de cobranza coactiva, una vez notificada la resolución de ejecución coactiva y vencido el plazo otorgado, el ejecutor puede trabar embargo en forma de retención sobre cuentas bancarias sin comunicación previa adicional. Existen además medidas cautelares previas en supuestos excepcionales previstos en el Código Tributario.",
    """      <p>Dentro del procedimiento de cobranza coactiva, una vez notificada la resolución de ejecución coactiva y vencido el plazo otorgado, el ejecutor puede trabar embargo en forma de retención sobre cuentas bancarias sin una comunicación previa adicional.</p>
@@ -980,7 +1021,7 @@ PAGES.append(dict(
 PAGES.append(dict(
  slug="/devolucion-de-impuestos/",
  crumb="Devolución de impuestos",
- title="Devolución de Impuestos ante SUNAT: ITAN, IGV y Pagos en Exceso | Carlos Tolentino",
+ title="Devolución de impuestos ante SUNAT | Carlos Tolentino Béjar",
  desc="Solicitud de devolución ante SUNAT: saldo no aplicado del ITAN, percepciones y retenciones del IGV, pagos indebidos o en exceso y saldos a favor del exportador.",
  h1="Devolución de impuestos ante SUNAT",
  lead="Recuperar dinero pagado de más es un procedimiento técnico que se gana con sustento contable ordenado. Preparo la solicitud y respondo la verificación posterior de la administración.",
@@ -1059,7 +1100,7 @@ PAGES.append(dict(
 PAGES.append(dict(
  slug="/defensa-sunafil/",
  crumb="Defensa ante SUNAFIL",
- title="Defensa ante SUNAFIL: Inspección Laboral y Actas de Infracción | Carlos Tolentino",
+ title="Defensa ante inspecciones de SUNAFIL | Carlos Tolentino Béjar",
  desc="Asesoría y defensa ante inspecciones de SUNAFIL: respuesta a requerimientos, descargos frente a actas de infracción, procedimiento sancionador y prevención laboral.",
  h1="Defensa ante SUNAFIL para empresas",
  lead="Acompañamiento durante la inspección laboral, descargos frente al acta de infracción y defensa en el procedimiento administrativo sancionador, con la liquidación de beneficios verificada por un contador.",
@@ -1144,7 +1185,7 @@ PAGES.append(dict(
 PAGES.append(dict(
  slug="/derecho-societario/",
  crumb="Derecho societario",
- title="Abogado de Derecho Societario en Lima: Actas, Poderes y Reorganización | Carlos Tolentino",
+ title="Abogado societario en Lima | Carlos Tolentino Béjar",
  desc="Asesoría societaria en Lima: constitución de empresas, actas de junta y directorio, poderes, aumento de capital, reorganización, disolución y liquidación ante SUNARP.",
  h1="Derecho societario: de la constitución al cierre de la sociedad",
  lead="Actos societarios redactados para inscribirse sin observaciones y para sostener decisiones que tienen efecto tributario y patrimonial, no solo registral.",
@@ -1218,7 +1259,7 @@ PAGES.append(dict(
 PAGES.append(dict(
  slug="/abogado-aduanero/",
  crumb="Abogado aduanero",
- title="Abogado Aduanero en Lima: Drawback, Clasificación y Fiscalización | Carlos Tolentino",
+ title="Abogado aduanero en Lima | Carlos Tolentino Béjar",
  desc="Asesoría aduanera en Perú: restitución de derechos arancelarios (drawback), clasificación arancelaria, valoración, infracciones y fiscalización posterior de SUNAT Aduanas.",
  h1="Asesoría y defensa en materia aduanera",
  lead="Operaciones de comercio exterior revisadas antes de que la fiscalización posterior las revise: drawback, clasificación, valoración y defensa frente a sanciones aduaneras.",
@@ -1291,7 +1332,7 @@ PAGES.append(dict(
 PAGES.append(dict(
  slug="/servicios-contables-empresas/",
  crumb="Servicios contables para empresas",
- title="Servicios Contables para Empresas en Lima | Carlos Tolentino, CPC",
+ title="Servicios contables para empresas | Carlos Tolentino Béjar",
  desc="Outsourcing contable y de planillas, estados financieros, auditoría financiera y peritaje contable en Lima, a cargo de un contador público colegiado y abogado.",
  h1="Servicios contables y financieros para empresas",
  lead="Contabilidad llevada con criterio tributario desde el primer asiento, para que el cierre del ejercicio no se convierta en la contingencia del año siguiente.",
@@ -1356,11 +1397,105 @@ PAGES.append(dict(
  ]))
 
 # =====================================================================
+#  SOBRE MÍ
+# =====================================================================
+COMISION = ("2026-2027","Integrante de la Comisión Consultiva de Derecho Tributario, Aduanero y Comercio Exterior del Colegio de Abogados de Lima.")
+
+PERFIL = [
+ ("Trayectoria", [EJERCICIO, COMISION, CARGOS]),
+ ("Formación", [MAESTRIA, ("2024","Abogado por la Universidad Tecnológica del Perú."), MBA]),
+ ("Colegiaturas", [("CAL 99302","Colegio de Abogados de Lima."),
+                   ("CCPL 47524","Colegio de Contadores Públicos de Lima.")]),
+ ("Acreditaciones", [("Peritaje","Perito Contable Judicial."),
+                     ("Auditoría","Auditor Financiero."),
+                     ("Conciliación","Conciliador Extrajudicial.")]),
+]
+
+def build_sobre_mi():
+    path = SOBRE_MI[0]
+    title = "Trayectoria profesional | Carlos Tolentino Béjar"
+    desc = ("Historia, formación, colegiaturas y acreditaciones de Carlos Tolentino Béjar, abogado (CAL 99302) "
+            "y contador público colegiado (CCPL 47524) en Lima.")
+    ld = jsonld(person(), organization(), website(),
+                webpage(path, title, desc, SITE + path + "#breadcrumb", tipo="ProfilePage"),
+                breadcrumb(path, SOBRE_MI[1]))
+    datos = "\n".join(f'''        <div>
+          <h2>{t}</h2>
+          <ul class="hitos anchos">
+{lista_hitos(hitos)}
+          </ul>
+        </div>''' for t, hitos in PERFIL)
+    rel = "\n".join(f'        <li><a href="{s}">{t} {ICON["arrow"]}</a></li>' for s, t in SERVICIOS)
+    body = f'''{header()}
+<main id="contenido">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a><span aria-hidden="true">/</span>{SOBRE_MI[1]}
+      </nav>
+      <h1>Carlos Tolentino Béjar, abogado y contador público</h1>
+      <p class="lead">Trabajo en materia tributaria, laboral, societaria y contable, con ambas profesiones
+        sobre el mismo expediente. Esta es mi historia y estas son mis credenciales.</p>
+    </div>
+  </section>
+
+  <section class="perfil">
+    <div class="wrap tray-grid">
+      <div>
+        <hr class="rule">
+        <h2 class="h2">De trabajar en un mercado de niño a asesorar gerentes y directores de empresas</h2>
+        <p class="quote">Sé lo que significa empezar de cero, porque así empecé yo.</p>
+        <div class="portrait">
+          <img src="/assets/images/carlos-tolentino-560.jpg"
+               srcset="/assets/images/carlos-tolentino-400.jpg 400w, /assets/images/carlos-tolentino-560.jpg 560w, /assets/images/carlos-tolentino-800.jpg 800w"
+               sizes="300px" width="1122" height="1402" decoding="async"
+               alt="Carlos Tolentino Béjar, abogado y contador público colegiado, en su oficina en Lima">
+        </div>
+      </div>
+      <div class="tray-texto">
+{HISTORIA}      </div>
+    </div>
+  </section>
+
+  <section class="areas">
+    <div class="wrap">
+      <div class="perfil-datos">
+{datos}
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>¿Quieres que revise tu caso?</h2>
+      <p>El primer contacto de 10 a 15 minutos no tiene costo. Sirve para entender el problema y decidir si
+        tengo algo real que aportar.</p>
+      <div class="acciones">
+        <a class="btn btn-primary" href="/#contacto">Enviar mi consulta</a>
+        <a class="btn btn-ghost" href="https://wa.me/{WA}?text={WA_MSG}" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <hr class="rule">
+      <h2 class="h2">Materias que atiendo</h2>
+      <ul class="rel">
+{rel}
+      </ul>
+    </div>
+  </section>
+</main>
+'''
+    write(path + "index.html", head(title, desc, path, extra=ld) + body + footer())
+
+# =====================================================================
 #  POLÍTICA DE PRIVACIDAD
 # =====================================================================
 def build_privacy():
     path = "/politica-de-privacidad/"
-    title = "Política de Privacidad | Carlos Tolentino Béjar"
+    title = "Política de privacidad | Carlos Tolentino Béjar"
     desc = ("Política de privacidad y tratamiento de datos personales del sitio carlostolentino.pe, "
             "conforme a la Ley 29733 de Protección de Datos Personales del Perú.")
     ld = jsonld(person(), organization(), website(),
@@ -1382,7 +1517,7 @@ def build_privacy():
   <section>
     <div class="wrap">
       <div class="prosa">
-      <p>Vigente desde el {REV_TXT}.</p>
+      <p>Vigente desde el {PRIVACIDAD_TXT}.</p>
 
       <h2>1. Responsable del tratamiento</h2>
       <p>Carlos Tolentino Béjar, abogado (CAL 99302) y contador público colegiado (CCPL 47524), con
@@ -1548,7 +1683,7 @@ HERRAMIENTAS_MAIN = r'''<main id="contenido">
 
 def build_herramientas():
     path = "/herramientas-gratis/"
-    title = "Herramientas gratis: calculadoras laborales y modelos de documentos | Carlos Tolentino"
+    title = "Calculadoras laborales gratis en Perú | Carlos Tolentino Béjar"
     desc = ("Calculadoras gratis de CTS, gratificación, costo laboral y factoring, y modelos de documentos "
             "tributarios para descargar. Sin registro, para empresarios y trabajadores en Perú.")
     ld = jsonld(person(), organization(), website(),
@@ -1565,7 +1700,7 @@ def build_herramientas():
 def build_support():
     urls = [("/", "1.0", "monthly")] + \
            [(s, "0.8", "monthly") for s, _ in SERVICIOS] + \
-           [(HERRAMIENTAS[0], "0.7", "weekly"), ("/politica-de-privacidad/", "0.3", "yearly")]
+           [(SOBRE_MI[0], "0.7", "monthly"), (HERRAMIENTAS[0], "0.7", "weekly"), ("/politica-de-privacidad/", "0.3", "yearly")]
     body = "\n".join(
         f"  <url>\n    <loc>{SITE}{u}</loc>\n    <lastmod>{REV}</lastmod>\n"
         f"    <changefreq>{c}</changefreq>\n    <priority>{p}</priority>\n  </url>"
@@ -1638,6 +1773,7 @@ Primer contacto de 10 a 15 minutos sin costo. Respuesta dentro de las 24 horas h
 
 - [Inicio]({SITE}/): perfil profesional, áreas de práctica, casos representativos, método de trabajo y preguntas frecuentes.
 {servicios_txt}
+- [Trayectoria]({SITE}/sobre-mi/): historia personal, formación, colegiaturas y acreditaciones de Carlos Tolentino Béjar.
 - [Herramientas gratis]({SITE}/herramientas-gratis/): calculadoras de CTS, gratificación, costo laboral y factoring, y modelos de documentos tributarios descargables.
 - [Política de privacidad]({SITE}/politica-de-privacidad/): tratamiento de datos personales conforme a la Ley 29733.
 
@@ -1655,10 +1791,11 @@ def main():
     build_home()
     for p in PAGES:
         build_service(p)
+    build_sobre_mi()
     build_privacy()
     build_herramientas()
     build_support()
-    print("\nTotal de páginas HTML:", 1 + len(PAGES) + 2)
+    print("\nTotal de páginas HTML:", 1 + len(PAGES) + 3)
 
 if __name__ == "__main__":
     main()
