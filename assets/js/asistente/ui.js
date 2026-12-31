@@ -53,7 +53,7 @@ export function crearUI({ onEnviar, onReiniciar, onCerrar }) {
 
       <div class="sol-pie">
         <form class="sol-form" id="sol-form">
-          <label class="sol-oculto" for="sol-entrada" style="position:absolute;left:-9999px">
+          <label class="visually-hidden" for="sol-entrada">
             Escribe tu mensaje
           </label>
           <textarea id="sol-entrada" name="mensaje" rows="1" placeholder="Escribe tu consulta"
@@ -167,7 +167,7 @@ export function crearUI({ onEnviar, onReiniciar, onCerrar }) {
       b.type = "button";
       b.className = "sol-horario";
       b.style.width = "100%";
-      b.innerHTML = '<span style="color:inherit">' + escapar(h.etiqueta) + "</span>";
+      b.innerHTML = "<span>" + escapar(h.etiqueta) + "</span>";
       b.addEventListener("click", () => enviarValor("__slot:" + h.inicio, h.etiqueta));
       opciones.appendChild(b);
     });
