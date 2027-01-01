@@ -475,7 +475,7 @@ addEventListener("load", function () {
     var hoja = document.createElement("link");
     hoja.rel = "stylesheet";
     hoja.href = "/assets/css/asistente.css";
-    hoja.onload = hoja.onerror = function () { import("/assets/js/asistente/index.js?v=20261231"); };
+    hoja.onload = hoja.onerror = function () { import("/assets/js/asistente/index.js?v=20270101"); };
     document.head.appendChild(hoja);
   };
   "requestIdleCallback" in window ? requestIdleCallback(cargar, { timeout: 2000 }) : setTimeout(cargar, 400);
