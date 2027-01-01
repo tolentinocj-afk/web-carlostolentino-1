@@ -406,9 +406,8 @@ export function crearFlujo() {
     guardar();
     return {
       mensajes: [
-        sol("<p>Hola, soy <strong>Sol</strong>, la asistente virtual de Carlos Tolentino. No soy una " +
-            "persona: soy un asistente automático que te ayuda a ordenar tu consulta y encontrar el " +
-            "siguiente paso.</p><p>Cuéntame brevemente qué situación necesitas resolver.</p>")
+        sol("<p>Hola, soy <strong>Sol</strong>, la asistente virtual del Dr. Carlos Tolentino, estoy aquí " +
+            "para ayudarte a organizar tu consulta 🙂.</p><p>Escríbeme brevemente tu caso ☝🏻.</p>")
       ],
       opciones: [
         { texto: "Tengo un problema con SUNAT", valor: "Tengo un problema con SUNAT" },
