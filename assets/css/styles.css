@@ -334,7 +334,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
 textarea{resize:vertical;min-height:120px}
 .err{font-size:.8rem;color:var(--err);display:none}
 .err::before{content:"! ";font-weight:700}
-.field:has([aria-invalid="true"]) .err{display:block}
+.field:has([aria-invalid="true"]) .err,
+.consent-wrap:has([aria-invalid="true"]) .err{display:block}
 [aria-invalid="true"]{border-color:var(--err)}
 .canal{display:flex;gap:10px;flex-wrap:wrap}
 .canal label{
@@ -409,6 +410,8 @@ body{padding-bottom:76px}
 .cta-band{background:var(--panel);color:var(--panel-ink)}
 .cta-band h2{color:var(--panel-ink);font-size:clamp(1.4rem,3.4vw,2rem)}
 .cta-band p{color:var(--panel-ink-2);margin-top:12px;max-width:56ch}
+/* la franja usa el color del botón en modo claro: aquí va siempre en dorado */
+.cta-band .btn-primary{background:#c9a87c;color:#12161f}
 .cta-band .btn-ghost{border-color:var(--panel-line);color:var(--panel-ink)}
 .cta-band .acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .rel{list-style:none;padding:0;margin-top:20px;display:grid;gap:10px}
