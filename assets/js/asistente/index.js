@@ -8,7 +8,7 @@
  */
 
 import { crearFlujo } from "./flujo.js?v=20261212";
-import { crearUI } from "./ui.js";
+import { crearUI } from "./ui.js?v=20261231";
 import { vigilarAbandono } from "./analitica.js";
 
 if (typeof window.SOL_PERSISTENCIA === "undefined") window.SOL_PERSISTENCIA = true;
