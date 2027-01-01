@@ -345,7 +345,7 @@ def write(path, content):
 HISTORIA = """        <p>Nací en Chilca, un distrito pequeño al sur de Lima, y de niño trabajé en un mercado mientras
           estudiaba en un colegio público. No heredé una carrera ni un despacho: los construí estudiando
           de noche, trabajando de día y sosteniendo cada paso con disciplina.</p>
-        <p>Me titulé como Contador Público y años después como Abogado. Culminé los estudios de maestría
+        <p>Soy Contador Público desde 2013 y Abogado desde 2023. Culminé los estudios de maestría
           en Política y Gestión Tributaria en la UNMSM y curso un MBA en CENTRUM PUCP. Además, me acredité
           como Perito Contable Judicial, Auditor Financiero y Conciliador Extrajudicial. Desde 2013 ejerzo
           de forma continua.</p>
@@ -356,10 +356,11 @@ HISTORIA = """        <p>Nací en Chilca, un distrito pequeño al sur de Lima, y
 
 EJERCICIO = ("Desde 2013","Ejercicio profesional continuo en asesoría tributaria, contable y financiera.")
 MAESTRIA  = ("2014 a 2016","Egresado de la Maestría en Política y Gestión Tributaria, mención Auditoría Tributaria, UNMSM.")
-ABOGADO   = ("2024","Abogado por la Universidad Tecnológica del Perú. Colegiatura CAL 99302.")
+CONTADOR  = ("2013","Contador Público.")
+ABOGADO   = ("2023","Abogado por la Universidad Tecnológica del Perú. Colegiatura CAL 99302.")
 MBA       = ("Desde 2025","MBA en curso, CENTRUM PUCP.")
 CARGOS    = ("Actualidad","Gerente General de Estudio Tolentino S.A.C. y director del Instituto Peruano de Derecho y Gestión Empresarial.")
-HITOS     = [EJERCICIO, MAESTRIA, ABOGADO, MBA, CARGOS]
+HITOS     = [(EJERCICIO[0], "Contador Público. " + EJERCICIO[1]), MAESTRIA, ABOGADO, MBA, CARGOS]
 
 def lista_hitos(hitos):
     return "\n".join(f'          <li><b>{a}</b> <span>{b}</span></li>' for a,b in hitos)
@@ -1403,7 +1404,7 @@ COMISION = ("2026-2027","Integrante de la Comisión Consultiva de Derecho Tribut
 
 PERFIL = [
  ("Trayectoria", [EJERCICIO, COMISION, CARGOS]),
- ("Formación", [MAESTRIA, ("2024","Abogado por la Universidad Tecnológica del Perú."), MBA]),
+ ("Formación", [CONTADOR, MAESTRIA, (ABOGADO[0],"Abogado por la Universidad Tecnológica del Perú."), MBA]),
  ("Colegiaturas", [("CAL 99302","Colegio de Abogados de Lima."),
                    ("CCPL 47524","Colegio de Contadores Públicos de Lima.")]),
  ("Acreditaciones", [("Peritaje","Perito Contable Judicial."),
